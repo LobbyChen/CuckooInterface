@@ -3,6 +3,7 @@
 package event
 
 import (
+	"CuckooInterface/core/config"
 	"CuckooInterface/core/logger"
 	"CuckooInterface/core/provider"
 	"fmt"
@@ -19,6 +20,7 @@ type InternalEventManager struct {
 	log            *logger.Logger
 	internalEvents map[string]provider.InternalEvent
 	emitFunc       func(eventName string, payload string)
+	cfgMgr         *config.CfgManager
 
 	lock sync.Mutex
 }
