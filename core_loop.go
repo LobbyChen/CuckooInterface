@@ -12,6 +12,7 @@ import (
 	"CuckooInterface/core/provider"
 	"CuckooInterface/core/provider/foundation"
 	"CuckooInterface/core/provider/system/disk"
+	"CuckooInterface/core/provider/system/procress"
 	"CuckooInterface/core/runtime_manager"
 	"CuckooInterface/core/utils"
 	"CuckooInterface/plugins"
@@ -66,6 +67,9 @@ func MainCoreLoop(ctx context.Context) {
 	registerInternalEvent(internalEventBus, frameworkMonitor, log)
 	// 磁盘插拔监控
 	registerInternalEvent(internalEventBus, &disk.DiskMonitor{}, log)
+	// 进程监控
+	processMonitor := procress.NewProcessMonitor()
+	registerInternalEvent(internalEventBus, processMonitor, log)
 	// TODO 注入更多events
 	// 启动内部事件
 	internalEventBus.Start()
