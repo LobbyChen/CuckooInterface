@@ -1,0 +1,184 @@
+name: Build & Release
+
+on:
+  # 推送 v* 标签时构建并发布 Release
+  push:
+    tags:
+      - 'v*'
+  # 手动触发时只构建和上传 artifact，不创建 Release
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_VERSION: '10.0.x'
+  DOTNET_NOLOGO: 'true'
+  DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+
+jobs:
+  build:
+    name: Build Windows x64
+    runs-on: windows-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compute version
+        id: version
+        shell: pwsh
+        run: |
+          if ("${{ github.ref_type }}" -eq "tag") {
+            $version = "${{ github.ref_name }}".TrimStart("v")
+          } else {
+            $version = "0.0.0-dev.${{ github.run_number }}"
+          }
+          if ($version -notmatch '^\d+\.\d+\.\d+([.-][0-9A-Za-z.-]+)?$') {
+            throw "Invalid version: $version"
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          Write-Host "Build version: $version"
+
+      - name: Sync Windows resource version
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $path = "winres/winres.json"
+          $text = Get-Content -LiteralPath $path -Raw
+          $text = $text -replace '"file_version": "[^"]*"', ('"file_version": "' + $version + '"')
+          $text = $text -replace '"product_version": "[^"]*"', ('"product_version": "' + $version + '"')
+          $text = $text -replace '"FileVersion": "[^"]*"', ('"FileVersion": "' + $version + '"')
+          $text = $text -replace '"ProductVersion": "[^"]*"', ('"ProductVersion": "' + $version + '"')
+          Set-Content -LiteralPath $path -Value $text -Encoding utf8NoBOM
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+          cache: true
+          cache-dependency-path: CuckooInterfaceUI/CuckooInterfaceUI.csproj
+
+      - name: Set up MSVC x64
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Run tests
+        shell: pwsh
+        run: |
+          go test ./...
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+      - name: Build all components
+        shell: cmd
+        run: build.cmd
+
+      - name: Verify and package portable build
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $required = @(
+            "bin/CuckooInterface.exe",
+            "bin/CuckooInterfaceUI.exe",
+            "bin/user/Kernel/PythonKernel.zip",
+            "bin/user/Kernel/LuaKernel.zip"
+          )
+          foreach ($file in $required) {
+            if (-not (Test-Path -LiteralPath $file)) {
+              throw "Missing build output: $file"
+            }
+          }
+
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive `
+            -Path "bin/*" `
+            -DestinationPath "dist/CuckooInterface-v$version-Windows-x64-Portable.zip" `
+            -Force
+
+      - name: Create NSIS installer
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $nsis = "C:\Program Files (x86)\NSIS\makensis.exe"
+          if (-not (Test-Path -LiteralPath $nsis)) {
+            choco install nsis -y --no-progress
+          }
+          if (-not (Test-Path -LiteralPath $nsis)) {
+            throw "NSIS not found at $nsis"
+          }
+
+          Push-Location installer
+          try {
+            & $nsis /V2 `
+              "/DPRODUCT_VERSION=$version" `
+              "/DPRODUCT_FILENAME_TAG=v$version" `
+              installer.nsi
+            if ($LASTEXITCODE -ne 0) {
+              throw "NSIS build failed with exit code $LASTEXITCODE"
+            }
+
+            $setup = Get-ChildItem -Filter "CuckooInterface_*_Setup_amd64.exe" |
+              Select-Object -First 1
+            if ($null -eq $setup) {
+              throw "NSIS installer output was not found"
+            }
+            Copy-Item `
+              -LiteralPath $setup.FullName `
+              -Destination "../dist/CuckooInterface-v$version-Windows-x64-Setup.exe" `
+              -Force
+          } finally {
+            Pop-Location
+          }
+
+      - name: Generate checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem dist -File | Sort-Object Name | ForEach-Object {
+            $hash = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$hash  $($_.Name)"
+          } | Set-Content -LiteralPath "dist/SHA256SUMS.txt" -Encoding utf8NoBOM
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: CuckooInterface-Windows-x64
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publish Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: CuckooInterface-Windows-x64
+          path: release-assets
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*
+          generate_release_notes: true
+          draft: false
+          prerelease: false
