@@ -463,8 +463,8 @@ namespace CuckooInterfaceUI.Pages
                 {
                     // 配置页可按需轮询宿主持久化配置；插件运行时写回的状态和操作结果
                     // 也通过同一配置存储读取，不需要插件额外开放 localhost HTTP API。
-                    var latest = await Backend.GetPluginConfigAsync(entry.PluginId);
-                    entry.Config = latest.Config ?? string.Empty;
+                    var latestConfig = await Backend.GetPluginConfigAsync(entry.PluginId);
+                    entry.Config = latestConfig.Config ?? string.Empty;
                     if (entry.View.CoreWebView2 != null)
                     {
                         var snapshot = JsonSerializer.Serialize(new
