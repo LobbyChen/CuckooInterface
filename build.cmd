@@ -30,12 +30,6 @@ if errorlevel 1 (
     exit /b 1
 )
 
-where dotnet >nul 2>&1
-if errorlevel 1 (
-    echo [ERROR] .NET SDK not found in PATH.
-    exit /b 1
-)
-
 where cmake >nul 2>&1
 if errorlevel 1 (
     echo [ERROR] CMake not found in PATH.
@@ -79,7 +73,6 @@ if not errorlevel 1 (
 )
 
 echo       Go:         OK
-echo       .NET:       OK
 echo       CMake:      OK
 echo       PowerShell: OK
 echo       CXX:        OK
@@ -122,15 +115,25 @@ echo       CuckooInterface.exe built.
 echo.
 
 REM ------------------------------------------------------------
-REM  Step 3: Build WPF UI
+REM  Step 3: Build Dear ImGui UI (C++ / Win32 / Direct3D 11)
 REM ------------------------------------------------------------
-echo [3/7] Building WPF UI (CuckooInterfaceUI)...
-dotnet publish "%ROOT%\CuckooInterfaceUI\CuckooInterfaceUI.csproj" -c Release -r win-x64 --self-contained false -o "%BIN%"
+echo [3/7] Building Dear ImGui UI (CuckooInterfaceUI)...
+cmake -B "%ROOT%\CuckooInterfaceUI.ImGui\build" -S "%ROOT%\CuckooInterfaceUI.ImGui" -G "Visual Studio 17 2022" -A x64
+if errorlevel 1 (
+    echo [ERROR] UI CMake configure failed. The ImGui UI requires MSVC ^(Visual Studio 2022^).
+    exit /b 1
+)
+cmake --build "%ROOT%\CuckooInterfaceUI.ImGui\build" --config Release
 if errorlevel 1 (
     echo [ERROR] UI build failed.
     exit /b 1
 )
-echo       CuckooInterfaceUI published.
+copy /y "%ROOT%\CuckooInterfaceUI.ImGui\build\Release\CuckooInterfaceUI.exe" "%BIN%\CuckooInterfaceUI.exe" >nul
+if errorlevel 1 (
+    echo [ERROR] Failed to copy CuckooInterfaceUI.exe.
+    exit /b 1
+)
+echo       CuckooInterfaceUI built.
 echo.
 
 REM ------------------------------------------------------------

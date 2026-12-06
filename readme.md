@@ -244,19 +244,23 @@ go build -ldflags="-H windowsgui" .
 
 ### 构建 UI
 
-项目 UI 使用：
+项目 UI（CuckooInterfaceUI）使用：
 
 ```text
-.NET 10
-WPF
-WPF-UI 3.0.5
+C++17
+Dear ImGui (Win32 + Direct3D 11)
+Microsoft.Web.WebView2（插件配置页）
 ```
 
-构建：
+构建（首次配置需要联网下载 Dear ImGui / nlohmann-json / WebView2 SDK）：
 
 ```bash
-dotnet build CuckooInterfaceUI/CuckooInterfaceUI.csproj
+cmake -B CuckooInterfaceUI.ImGui/build -S CuckooInterfaceUI.ImGui -G "Visual Studio 17 2022" -A x64
+cmake --build CuckooInterfaceUI.ImGui/build --config Release
 ```
+
+旧的 WPF 前端仍保留在 `CuckooInterfaceUI/` 中，但 `build.cmd` 默认构建的是新的 Dear ImGui 前端。
+目标机器需要安装 WebView2 Runtime（Windows 10/11 通常已自带）。
 ---
 
 ## ▶️ 启动方式

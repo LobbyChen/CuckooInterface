@@ -3,6 +3,8 @@ name: Build & Release
 on:
   # 推送 v* 标签时构建并发布 Release
   push:
+    branches:
+      - 'feat/imgui-ui'   # TEMP: 分支构建验证，合并前移除
     tags:
       - 'v*'
   # 手动触发时只构建和上传 artifact，不创建 Release
@@ -65,13 +67,6 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: Set up .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: ${{ env.DOTNET_VERSION }}
-          cache: true
-          cache-dependency-path: CuckooInterfaceUI/CuckooInterfaceUI.csproj
-
       - name: Set up MSVC x64
         uses: ilammy/msvc-dev-cmd@v1
         with:
@@ -80,14 +75,34 @@ jobs:
       - name: Run tests
         shell: pwsh
         run: |
-          go test ./...
+          go test ./... 2>&1 | Tee-Object -FilePath build.log
           if ($LASTEXITCODE -ne 0) {
             exit $LASTEXITCODE
           }
 
       - name: Build all components
-        shell: cmd
-        run: build.cmd
+        shell: pwsh
+        run: |
+          cmd /c "build.cmd >> build.log 2>&1"
+          $code = $LASTEXITCODE
+          if (Test-Path build.log) {
+            Get-Content build.log -Tail 300
+          }
+          if ($code -ne 0) {
+            exit $code
+          }
+
+      - name: Capture build log on failure
+        if: failure()
+        shell: pwsh
+        run: |
+          if (-not (Test-Path build.log)) { exit 0 }
+          Copy-Item build.log ci-build.log -Force
+          git add ci-build.log
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -m "ci: capture build log [skip ci]"
+          git push
 
       - name: Verify and package portable build
         shell: pwsh

@@ -83,17 +83,9 @@ Section "MainSection" SEC01
   File "..\LICENSE.txt"
   SetOverwrite on
 
-  ; Go Core / Daemon 与 WPF UI 主程序
+  ; Go Core / Daemon 与 UI 主程序
   File "..\bin\${PRODUCT_EXE}"
   File "..\bin\${PRODUCT_UI_EXE}"
-
-  ; UI 托管依赖（WPF-UI、WebView2 托管库等）
-  File "..\bin\*.dll"
-  File "..\bin\*.json"
-
-  ; WebView2 原生加载器与其他 runtimes 资源
-  SetOutPath "$INSTDIR\runtimes"
-  File /r "..\bin\runtimes\*.*"
 
   ; 随包分发的 Kernel 插件（PythonKernel / LuaKernel 等）
   SetOutPath "$INSTDIR\user\Kernel"
