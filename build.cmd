@@ -118,9 +118,9 @@ REM ------------------------------------------------------------
 REM  Step 3: Build Dear ImGui UI (C++ / Win32 / Direct3D 11)
 REM ------------------------------------------------------------
 echo [3/7] Building Dear ImGui UI (CuckooInterfaceUI)...
-cmake -B "%ROOT%\CuckooInterfaceUI.ImGui\build" -S "%ROOT%\CuckooInterfaceUI.ImGui" -G "Visual Studio 17 2022" -A x64
+cmake -B "%ROOT%\CuckooInterfaceUI.ImGui\build" -S "%ROOT%\CuckooInterfaceUI.ImGui" -A x64
 if errorlevel 1 (
-    echo [ERROR] UI CMake configure failed. The ImGui UI requires MSVC ^(Visual Studio 2022^).
+    echo [ERROR] UI CMake configure failed. The ImGui UI requires MSVC.
     exit /b 1
 )
 cmake --build "%ROOT%\CuckooInterfaceUI.ImGui\build" --config Release
