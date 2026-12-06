@@ -3,8 +3,6 @@ name: Build & Release
 on:
   # 推送 v* 标签时构建并发布 Release
   push:
-    branches:
-      - 'feat/imgui-ui'   # TEMP: 分支构建验证，合并前移除
     tags:
       - 'v*'
   # 手动触发时只构建和上传 artifact，不创建 Release
@@ -75,30 +73,14 @@ jobs:
       - name: Run tests
         shell: pwsh
         run: |
-          go test ./... 2>&1 | Tee-Object -FilePath build.log
+          go test ./...
           if ($LASTEXITCODE -ne 0) {
             exit $LASTEXITCODE
           }
 
       - name: Build all components
         shell: cmd
-        run: |
-          build.cmd >> build.log 2>&1
-          set RC=%errorlevel%
-          type build.log
-          exit /b %RC%
-
-      - name: Capture build log on failure
-        if: failure()
-        shell: pwsh
-        run: |
-          if (-not (Test-Path build.log)) { exit 0 }
-          Copy-Item build.log ci-build-failure.txt -Force
-          git add ci-build-failure.txt
-          git diff --cached --quiet
-          if ($LASTEXITCODE -eq 0) { exit 0 }
-          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -m "ci: capture build log [skip ci]"
-          git push
+        run: build.cmd
 
       - name: Verify and package portable build
         shell: pwsh
