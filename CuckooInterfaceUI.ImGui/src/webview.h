@@ -4,6 +4,10 @@
 
 #include <windows.h>
 
+// WebView2.h relies on `interface`/COM macros provided via basetyps.h,
+// which WIN32_LEAN_AND_MEAN excludes from windows.h. objbase.h pulls them in.
+#include <objbase.h>
+
 #include <WebView2.h>
 #include <wrl/client.h>
 
