@@ -81,16 +81,12 @@ jobs:
           }
 
       - name: Build all components
-        shell: pwsh
+        shell: cmd
         run: |
-          cmd /c "build.cmd >> build.log 2>&1"
-          $code = $LASTEXITCODE
-          if (Test-Path build.log) {
-            Get-Content build.log -Tail 300
-          }
-          if ($code -ne 0) {
-            exit $code
-          }
+          build.cmd >> build.log 2>&1
+          set RC=%errorlevel%
+          type build.log
+          exit /b %RC%
 
       - name: Capture build log on failure
         if: failure()
