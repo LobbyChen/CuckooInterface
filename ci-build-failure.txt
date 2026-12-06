@@ -1,0 +1,1246 @@
+go: downloading github.com/Microsoft/go-winio v0.6.2
+go: downloading go.uber.org/zap v1.28.0
+go: downloading gopkg.in/natefinch/lumberjack.v2 v2.2.1
+go: downloading github.com/getlantern/systray v1.2.2
+go: downloading github.com/shirou/gopsutil v3.21.11+incompatible
+go: downloading github.com/go-ole/go-ole v1.2.6
+go: downloading golang.org/x/sys v0.10.0
+go: downloading go.uber.org/multierr v1.10.0
+go: downloading github.com/getlantern/golog v0.0.0-20190830074920-4ef2e798c2d7
+go: downloading github.com/yusufpapurcu/wmi v1.2.4
+go: downloading github.com/getlantern/errors v0.0.0-20190325191628-abdb3e3e36f7
+go: downloading github.com/getlantern/hidden v0.0.0-20190325191715-f02dbb02be55
+go: downloading github.com/getlantern/ops v0.0.0-20190325191751-d70cb0d6f85f
+go: downloading github.com/oxtoacart/bpool v0.0.0-20190530202638-03653db5a59c
+go: downloading github.com/getlantern/hex v0.0.0-20190417191902-c6586a6fe0b7
+go: downloading github.com/getlantern/context v0.0.0-20190109183933-c447772a6520
+go: downloading github.com/go-stack/stack v1.8.0
+?   	CuckooInterface	[no test files]
+?   	CuckooInterface/cmd	[no test files]
+?   	CuckooInterface/core/config	[no test files]
+?   	CuckooInterface/core/constant	[no test files]
+?   	CuckooInterface/core/event	[no test files]
+?   	CuckooInterface/core/ipc	[no test files]
+ok  	CuckooInterface/core/logger	0.082s
+?   	CuckooInterface/core/plugin_manager	[no test files]
+?   	CuckooInterface/core/provider	[no test files]
+?   	CuckooInterface/core/provider/foundation	[no test files]
+?   	CuckooInterface/core/provider/system/disk	[no test files]
+ok  	CuckooInterface/core/provider/system/procress	0.082s
+?   	CuckooInterface/core/runtime_manager	[no test files]
+?   	CuckooInterface/core/utils	[no test files]
+?   	CuckooInterface/daemon	[no test files]
+?   	CuckooInterface/plugins	[no test files]
+============================================================
+ CuckooInterface Build Script
+ Root: D:\a\CuckooInterface\CuckooInterface
+ Output: D:\a\CuckooInterface\CuckooInterface\bin
+============================================================
+
+[0/7] Checking build tools...
+      Go:         OK
+      CMake:      OK
+      PowerShell: OK
+      CXX:        OK
+      NOTE: PythonKernel does not require a local Python SDK.
+
+[1/7] Cleaning old bin directory...
+      Cleaning syso files...
+      bin/ cleaned and created.
+
+[2/7] Processing icon and metadata...
+go: downloading github.com/tc-hib/go-winres v0.3.3
+go: downloading github.com/tc-hib/winres v0.2.1
+go: downloading github.com/urfave/cli/v2 v2.25.7
+go: downloading github.com/nfnt/resize v0.0.0-20180221191011-83c6a9932646
+go: downloading golang.org/x/image v0.12.0
+go: downloading github.com/xrash/smetrics v0.0.0-20201216005158-039620a65673
+go: downloading github.com/cpuguy83/go-md2man/v2 v2.0.2
+go: downloading github.com/russross/blackfriday/v2 v2.1.0
+[2/7] Building Go main program (CuckooInterface.exe)...
+      CuckooInterface.exe built.
+
+[3/7] Building Dear ImGui UI (CuckooInterfaceUI)...
+-- Building for: Visual Studio 18 2026
+-- The C compiler identification is MSVC 19.52.37029.0
+-- The CXX compiler identification is MSVC 19.52.37029.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Warning (author) at C:/Program Files/CMake/share/cmake-4.5/Modules/FetchContent.cmake:1386 (message):
+  The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
+  not set.  The policy's OLD behavior will be used.  When using a URL
+  download, the timestamps of extracted files should preferably be that of
+  the time of extraction, otherwise code that depends on the extracted
+  contents might not be rebuilt if the URL changes.  The OLD behavior
+  preserves the timestamps from the archive instead, but this is usually not
+  what you want.  Update your project to the NEW behavior or specify the
+  DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
+  robustness issue.
+Call Stack (most recent call first):
+  CMakeLists.txt:30 (FetchContent_Declare)
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+-- Populating imgui
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/a/CuckooInterface/CuckooInterface/CuckooInterfaceUI.ImGui/build/_deps/imgui-subbuild
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  1>Creating directories for 'imgui-populate'
+  Performing download step (download, verify and extract) for 'imgui-populate'
+  -- Downloading...
+     dst='D:/a/CuckooInterface/CuckooInterface/CuckooInterfaceUI.ImGui/build/_deps/imgui-subbuild/imgui-populate-prefix/src/v1.90.9.tar.gz'
+     timeout='none'
+     inactivity timeout='none'
+  -- Using src='https://github.com/ocornut/imgui/archive/refs/tags/v1.90.9.tar.gz'
+  -- Downloading... done
+  -- extracting...
+       src='D:/a/CuckooInterface/CuckooInterface/CuckooInterfaceUI.ImGui/build/_deps/imgui-subbuild/imgui-populate-prefix/src/v1.90.9.tar.gz'
+       dst='D:/a/CuckooInterface/CuckooInterface/CuckooInterfaceUI.ImGui/build/_deps/imgui-src'
+  -- extracting... [tar xf]
+  -- extracting... [analysis]
+  -- extracting... [rename]
+  -- extracting... [clean up]
+  -- extracting... done
+  Building Custom Rule D:/a/CuckooInterface/CuckooInterface/CuckooInterfaceUI.ImGui/build/_deps/imgui-subbuild/CMakeLists.txt
+  No update step for 'imgui-populate'
+  No patch step for 'imgui-populate'
+  No configure step for 'imgui-populate'
+  No build step for 'imgui-populate'
+  No install step for 'imgui-populate'
+  No test step for 'imgui-populate'
+  Completed 'imgui-populate'
+  Building Custom Rule D:/a/CuckooInterface/CuckooInterface/CuckooInterfaceUI.ImGui/build/_deps/imgui-subbuild/CMakeLists.txt
+CMake Warning (author) at C:/Program Files/CMake/share/cmake-4.5/Modules/FetchContent.cmake:1386 (message):
+  The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
+  not set.  The policy's OLD behavior will be used.  When using a URL
+  download, the timestamps of extracted files should preferably be that of
+  the time of extraction, otherwise code that depends on the extracted
+  contents might not be rebuilt if the URL changes.  The OLD behavior
+  preserves the timestamps from the archive instead, but this is usually not
+  what you want.  Update your project to the NEW behavior or specify the
+  DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
+  robustness issue.
+Call Stack (most recent call first):
+  CMakeLists.txt:54 (FetchContent_Declare)
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+-- Populating nlohmann_json
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/a/CuckooInterface/CuckooInterface/CuckooInterfaceUI.ImGui/build/_deps/nlohmann_json-subbuild
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  1>Creating directories for 'nlohmann_json-populate'
+  Performing download step (download, verify and extract) for 'nlohmann_json-populate'
+  -- Downloading...
+     dst='D:/a/CuckooInterface/CuckooInterface/CuckooInterfaceUI.ImGui/build/_deps/nlohmann_json-subbuild/nlohmann_json-populate-prefix/src/v3.11.3.tar.gz'
+     timeout='none'
+     inactivity timeout='none'
+  -- Using src='https://github.com/nlohmann/json/archive/refs/tags/v3.11.3.tar.gz'
+  -- [download 0% complete]
+  -- [download 1% complete]
+  -- [download 2% complete]
+  -- [download 3% complete]
+  -- [download 4% complete]
+  -- [download 5% complete]
+  -- [download 6% complete]
+  -- [download 7% complete]
+  -- [download 8% complete]
+  -- [download 9% complete]
+  -- [download 10% complete]
+  -- [download 11% complete]
+  -- [download 12% complete]
+  -- [download 13% complete]
+  -- [download 14% complete]
+  -- [download 15% complete]
+  -- [download 16% complete]
+  -- [download 17% complete]
+  -- [download 18% complete]
+  -- [download 19% complete]
+  -- [download 20% complete]
+  -- [download 21% complete]
+  -- [download 22% complete]
+  -- [download 23% complete]
+  -- [download 24% complete]
+  -- [download 25% complete]
+  -- [download 26% complete]
+  -- [download 27% complete]
+  -- [download 28% complete]
+  -- [download 29% complete]
+  -- [download 30% complete]
+  -- [download 31% complete]
+  -- [download 32% complete]
+  -- [download 33% complete]
+  -- [download 34% complete]
+  -- [download 35% complete]
+  -- [download 36% complete]
+  -- [download 37% complete]
+  -- [download 38% complete]
+  -- [download 39% complete]
+  -- [download 40% complete]
+  -- [download 41% complete]
+  -- [download 42% complete]
+  -- [download 43% complete]
+  -- [download 44% complete]
+  -- [download 45% complete]
+  -- [download 46% complete]
+  -- [download 47% complete]
+  -- [download 48% complete]
+  -- [download 49% complete]
+  -- [download 50% complete]
+  -- [download 51% complete]
+  -- [download 52% complete]
+  -- [download 53% complete]
+  -- [download 54% complete]
+  -- [download 55% complete]
+  -- [download 56% complete]
+  -- [download 57% complete]
+  -- [download 58% complete]
+  -- [download 59% complete]
+  -- [download 60% complete]
+  -- [download 61% complete]
+  -- [download 62% complete]
+  -- [download 63% complete]
+  -- [download 64% complete]
+  -- [download 65% complete]
+  -- [download 66% complete]
+  -- [download 67% complete]
+  -- [download 68% complete]
+  -- [download 69% complete]
+  -- [download 70% complete]
+  -- [download 71% complete]
+  -- [download 72% complete]
+  -- [download 73% complete]
+  -- [download 74% complete]
+  -- [download 75% complete]
+  -- [download 76% complete]
+  -- [download 77% complete]
+  -- [download 78% complete]
+  -- [download 79% complete]
+  -- [download 80% complete]
+  -- [download 81% complete]
+  -- [download 82% complete]
+  -- [download 83% complete]
+  -- [download 84% complete]
+  -- [download 85% complete]
+  -- [download 86% complete]
+  -- [download 87% complete]
+  -- [download 88% complete]
+  -- [download 89% complete]
+  -- [download 90% complete]
+  -- [download 91% complete]
+  -- [download 92% complete]
+  -- [download 93% complete]
+  -- [download 94% complete]
+  -- [download 95% complete]
+  -- [download 96% complete]
+  -- [download 97% complete]
+  -- [download 98% complete]
+  -- [download 99% complete]
+  -- [download 100% complete]
+  -- Downloading... done
+  -- extracting...
+       src='D:/a/CuckooInterface/CuckooInterface/CuckooInterfaceUI.ImGui/build/_deps/nlohmann_json-subbuild/nlohmann_json-populate-prefix/src/v3.11.3.tar.gz'
+       dst='D:/a/CuckooInterface/CuckooInterface/CuckooInterfaceUI.ImGui/build/_deps/nlohmann_json-src'
+  -- extracting... [tar xf]
+  -- extracting... [analysis]
+  -- extracting... [rename]
+  -- extracting... [clean up]
+  -- extracting... done
+  Building Custom Rule D:/a/CuckooInterface/CuckooInterface/CuckooInterfaceUI.ImGui/build/_deps/nlohmann_json-subbuild/CMakeLists.txt
+  No update step for 'nlohmann_json-populate'
+  No patch step for 'nlohmann_json-populate'
+  No configure step for 'nlohmann_json-populate'
+  No build step for 'nlohmann_json-populate'
+  No install step for 'nlohmann_json-populate'
+  No test step for 'nlohmann_json-populate'
+  Completed 'nlohmann_json-populate'
+  Building Custom Rule D:/a/CuckooInterface/CuckooInterface/CuckooInterfaceUI.ImGui/build/_deps/nlohmann_json-subbuild/CMakeLists.txt
+-- Using the multi-header code from D:/a/CuckooInterface/CuckooInterface/CuckooInterfaceUI.ImGui/build/_deps/nlohmann_json-src/include/
+-- Downloading Microsoft.Web.WebView2 1.0.4314.35 ...
+-- Configuring done (19.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: D:/a/CuckooInterface/CuckooInterface/CuckooInterfaceUI.ImGui/build
+MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+
+  1>Checking Build System
+  Building Custom Rule D:/a/CuckooInterface/CuckooInterface/CuckooInterfaceUI.ImGui/CMakeLists.txt
+  imgui.cpp
+  imgui_draw.cpp
+  imgui_tables.cpp
+  imgui_widgets.cpp
+  imgui_impl_win32.cpp
+  imgui_impl_dx11.cpp
+  Generating Code...
+  imgui_lib.vcxproj -> D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\Release\imgui_lib.lib
+  Building Custom Rule D:/a/CuckooInterface/CuckooInterface/CuckooInterfaceUI.ImGui/CMakeLists.txt
+  main.cpp
+  app.cpp
+  backend.cpp
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(54,9): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(54,19): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(54,33): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(61,77): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContainsFullScreenElementChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(68,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContentLoadingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(75,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2DocumentTitleChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(82,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2HistoryChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(89,64): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2NavigationCompletedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(96,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2NavigationStartingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(103,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2NewWindowRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(110,64): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2PermissionRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(117,58): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ProcessFailedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(124,64): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ScriptDialogOpeningEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(131,58): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2SourceChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(138,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2WebMessageReceivedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(145,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2WebResourceRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(152,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2WindowCloseRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(159,84): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2AddScriptToExecuteOnDocumentCreatedCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(166,62): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ExecuteScriptCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(173,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CapturePreviewCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(180,75): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CallDevToolsProtocolMethodCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(187,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_2' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(194,61): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2DOMContentLoadedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(201,72): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2WebResourceResponseReceivedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(208,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_3' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(215,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2TrySuspendCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(222,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_4' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(229,61): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2DownloadStartingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(236,57): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2FrameCreatedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(243,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_5' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(250,71): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ClientCertificateRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(257,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_6' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(264,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_7' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(271,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2PrintToPdfCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(278,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_8' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(285,74): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2IsDocumentPlayingAudioChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(292,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2IsMutedChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(299,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_9' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(306,79): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2IsDefaultDownloadDialogOpenChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(313,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_10' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(320,73): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BasicAuthenticationRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(327,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_11' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(334,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContextMenuRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(341,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_12' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(348,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2StatusBarTextChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(355,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_13' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(362,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_14' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(369,75): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ServerCertificateErrorDetectedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(376,83): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ClearServerCertificateErrorActionsCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(383,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_15' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(390,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2FaviconChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(397,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2GetFaviconCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(404,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_16' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(411,54): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2PrintCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(418,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2PrintToPdfStreamCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(425,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_17' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(432,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_18' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(439,71): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2LaunchingExternalUriSchemeEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(446,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_19' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(453,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_20' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(460,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_21' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(467,72): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ExecuteScriptWithResultCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(474,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_22' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(481,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_23' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(488,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_24' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(495,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2NotificationReceivedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(502,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_25' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(509,60): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2SaveAsUIShowingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(516,61): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ShowSaveAsUICompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(523,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_26' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(530,74): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2SaveFileSecurityCheckStartingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(537,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_27' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(544,66): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ScreenCaptureStartingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(551,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_28' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(558,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_29' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(565,67): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2DedicatedWorkerCreatedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(572,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2AcceleratorKeyPressedEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(579,64): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2AcceleratorKeyPressedEventArgs2' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(586,70): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BasicAuthenticationRequestedEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(593,60): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BasicAuthenticationResponse' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(600,49): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BrowserExtension' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(607,71): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BrowserExtensionRemoveCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(614,71): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BrowserExtensionEnableCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(621,62): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BrowserProcessExitedEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(628,44): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2Certificate' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(635,50): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ClientCertificate' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(642,68): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ClientCertificateRequestedEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(649,49): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2StringCollection' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(656,60): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ClientCertificateCollection' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(663,54): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CompositionController' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(670,58): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CursorChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(677,55): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CompositionController2' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(684,55): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CompositionController3' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(691,55): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CompositionController4' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(698,67): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2NonClientRegionChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(705,57): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2RegionRectCollectionView' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(712,55): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CompositionController5' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(719,57): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2DragStartingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(726,56): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContentLoadingEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(733,48): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContextMenuItem' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(740,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CustomItemSelectedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(747,58): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContextMenuItemCollection' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(754,62): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContextMenuRequestedEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(754,62): error C1003: error count exceeds 100; stopping compilation [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/app.cpp')
+  
+  theme.cpp
+  widgets.cpp
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\src\widgets.cpp(330,40): warning C4473: 'snprintf' : not enough arguments passed for format string [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+      D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\src\widgets.cpp(330,40):
+      placeholders and their parameters expect 1 variadic arguments, but 0 were provided
+      D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\src\widgets.cpp(330,40):
+      the missing variadic argument 1 is required by format string '%.2f'
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\src\widgets.cpp(450,14): warning C4996: '_wfopen': This function or variable may be unsafe. Consider using _wfopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\src\widgets.cpp(470,23): warning C4996: 'localtime': This function or variable may be unsafe. Consider using localtime_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  webview.cpp
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(54,9): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(54,19): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(54,33): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(61,77): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContainsFullScreenElementChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(68,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContentLoadingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(75,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2DocumentTitleChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(82,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2HistoryChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(89,64): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2NavigationCompletedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(96,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2NavigationStartingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(103,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2NewWindowRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(110,64): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2PermissionRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(117,58): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ProcessFailedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(124,64): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ScriptDialogOpeningEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(131,58): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2SourceChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(138,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2WebMessageReceivedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(145,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2WebResourceRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(152,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2WindowCloseRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(159,84): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2AddScriptToExecuteOnDocumentCreatedCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(166,62): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ExecuteScriptCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(173,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CapturePreviewCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(180,75): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CallDevToolsProtocolMethodCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(187,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_2' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(194,61): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2DOMContentLoadedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(201,72): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2WebResourceResponseReceivedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(208,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_3' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(215,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2TrySuspendCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(222,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_4' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(229,61): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2DownloadStartingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(236,57): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2FrameCreatedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(243,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_5' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(250,71): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ClientCertificateRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(257,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_6' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(264,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_7' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(271,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2PrintToPdfCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(278,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_8' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(285,74): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2IsDocumentPlayingAudioChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(292,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2IsMutedChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(299,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_9' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(306,79): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2IsDefaultDownloadDialogOpenChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(313,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_10' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(320,73): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BasicAuthenticationRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(327,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_11' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(334,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContextMenuRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(341,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_12' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(348,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2StatusBarTextChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(355,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_13' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(362,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_14' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(369,75): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ServerCertificateErrorDetectedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(376,83): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ClearServerCertificateErrorActionsCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(383,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_15' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(390,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2FaviconChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(397,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2GetFaviconCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(404,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_16' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(411,54): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2PrintCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(418,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2PrintToPdfStreamCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(425,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_17' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(432,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_18' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(439,71): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2LaunchingExternalUriSchemeEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(446,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_19' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(453,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_20' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(460,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_21' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(467,72): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ExecuteScriptWithResultCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(474,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_22' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(481,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_23' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(488,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_24' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(495,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2NotificationReceivedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(502,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_25' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(509,60): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2SaveAsUIShowingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(516,61): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ShowSaveAsUICompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(523,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_26' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(530,74): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2SaveFileSecurityCheckStartingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(537,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_27' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(544,66): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ScreenCaptureStartingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(551,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_28' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(558,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_29' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(565,67): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2DedicatedWorkerCreatedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(572,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2AcceleratorKeyPressedEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(579,64): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2AcceleratorKeyPressedEventArgs2' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(586,70): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BasicAuthenticationRequestedEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(593,60): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BasicAuthenticationResponse' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(600,49): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BrowserExtension' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(607,71): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BrowserExtensionRemoveCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(614,71): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BrowserExtensionEnableCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(621,62): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BrowserProcessExitedEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(628,44): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2Certificate' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(635,50): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ClientCertificate' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(642,68): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ClientCertificateRequestedEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(649,49): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2StringCollection' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(656,60): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ClientCertificateCollection' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(663,54): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CompositionController' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(670,58): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CursorChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(677,55): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CompositionController2' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(684,55): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CompositionController3' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(691,55): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CompositionController4' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(698,67): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2NonClientRegionChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(705,57): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2RegionRectCollectionView' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(712,55): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CompositionController5' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+  pages_home.cpp
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(719,57): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2DragStartingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(726,56): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContentLoadingEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(733,48): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContextMenuItem' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(740,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CustomItemSelectedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(747,58): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContextMenuItemCollection' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(754,62): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContextMenuRequestedEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(754,62): error C1003: error count exceeds 100; stopping compilation [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/webview.cpp')
+  
+  pages_plugins.cpp
+  pages_config.cpp
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(54,9): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(54,19): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(54,33): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(61,77): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContainsFullScreenElementChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(68,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContentLoadingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(75,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2DocumentTitleChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(82,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2HistoryChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(89,64): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2NavigationCompletedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(96,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2NavigationStartingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(103,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2NewWindowRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(110,64): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2PermissionRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(117,58): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ProcessFailedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(124,64): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ScriptDialogOpeningEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(131,58): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2SourceChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(138,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2WebMessageReceivedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(145,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2WebResourceRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(152,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2WindowCloseRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(159,84): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2AddScriptToExecuteOnDocumentCreatedCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(166,62): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ExecuteScriptCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(173,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CapturePreviewCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(180,75): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CallDevToolsProtocolMethodCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(187,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_2' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(194,61): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2DOMContentLoadedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(201,72): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2WebResourceResponseReceivedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(208,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_3' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(215,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2TrySuspendCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(222,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_4' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(229,61): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2DownloadStartingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(236,57): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2FrameCreatedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(243,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_5' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(250,71): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ClientCertificateRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(257,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_6' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(264,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_7' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(271,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2PrintToPdfCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(278,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_8' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(285,74): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2IsDocumentPlayingAudioChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(292,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2IsMutedChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(299,35): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_9' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(306,79): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2IsDefaultDownloadDialogOpenChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(313,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_10' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(320,73): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BasicAuthenticationRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(327,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_11' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(334,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContextMenuRequestedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(341,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_12' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(348,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2StatusBarTextChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(355,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_13' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(362,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_14' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(369,75): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ServerCertificateErrorDetectedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(376,83): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ClearServerCertificateErrorActionsCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(383,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_15' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(390,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2FaviconChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(397,59): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2GetFaviconCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(404,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_16' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(411,54): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2PrintCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(418,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2PrintToPdfStreamCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(425,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_17' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(432,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_18' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(439,71): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2LaunchingExternalUriSchemeEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(446,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_19' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(453,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_20' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(460,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_21' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(467,72): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ExecuteScriptWithResultCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(474,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_22' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(481,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_23' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(488,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_24' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(495,65): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2NotificationReceivedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(502,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_25' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(509,60): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2SaveAsUIShowingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(516,61): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ShowSaveAsUICompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(523,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_26' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(530,74): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2SaveFileSecurityCheckStartingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(537,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_27' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(544,66): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ScreenCaptureStartingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(551,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_28' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(558,36): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2_29' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(565,67): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2DedicatedWorkerCreatedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(572,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2AcceleratorKeyPressedEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(579,64): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2AcceleratorKeyPressedEventArgs2' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(586,70): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BasicAuthenticationRequestedEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(593,60): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BasicAuthenticationResponse' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(600,49): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BrowserExtension' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(607,71): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BrowserExtensionRemoveCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(614,71): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BrowserExtensionEnableCompletedHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(621,62): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2BrowserProcessExitedEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(628,44): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2Certificate' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(635,50): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ClientCertificate' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(642,68): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ClientCertificateRequestedEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(649,49): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2StringCollection' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(656,60): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ClientCertificateCollection' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(663,54): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CompositionController' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(670,58): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CursorChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(677,55): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CompositionController2' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(684,55): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CompositionController3' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(691,55): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CompositionController4' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(698,67): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2NonClientRegionChangedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(705,57): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2RegionRectCollectionView' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(712,55): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CompositionController5' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(719,57): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2DragStartingEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(726,56): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContentLoadingEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(733,48): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContextMenuItem' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(740,63): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2CustomItemSelectedEventHandler' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(747,58): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContextMenuItemCollection' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(754,62): error C2146: syntax error: missing ';' before identifier 'ICoreWebView2ContextMenuRequestedEventArgs' [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\_deps\webview2-1.0.4314.35\build\native\include\WebView2.h(754,62): error C1003: error count exceeds 100; stopping compilation [D:\a\CuckooInterface\CuckooInterface\CuckooInterfaceUI.ImGui\build\CuckooInterfaceUI.vcxproj]
+  (compiling source file '../src/pages_config.cpp')
+  
+  pages_events.cpp
+  pages_logs.cpp
+  pages_settings.cpp
+  pages_about.cpp
+  Generating Code...
+[ERROR] UI build failed.
