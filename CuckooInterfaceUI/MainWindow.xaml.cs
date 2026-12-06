@@ -1,70 +1,109 @@
 // Copyright (C) 2026 LobbyChen
 // SPDX-License-Identifier: AGPL-3.0-only
 using System;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Interop;
 using System.Windows.Threading;
-using Wpf.Ui;
+using Microsoft.Web.WebView2.Core;
+using Microsoft.Win32;
 using Wpf.Ui.Controls;
-using Wpf.Ui.Extensions;
 using CuckooInterfaceUI.Services;
 
 namespace CuckooInterfaceUI
 {
     /// <summary>
-    /// 主窗口只负责导航、全局连接状态和 WPF-UI 原生反馈控件。
+    /// 主窗口：一个承载 React 界面的 WebView2，外加命名管道后端与原生窗口能力。
+    /// 标题栏、导航、页面均由前端自绘；WPF 只保留窗口框架、IPC 桥与原生对话框。
     /// </summary>
     public partial class MainWindow : FluentWindow
     {
+        private const string VirtualHost = "app.local";
+
         private readonly CoreBackend _backend = CoreBackend.Instance;
-        private readonly DispatcherTimer _connectionTimer;
+        private UiBridge _bridge = null!;
+        private DispatcherTimer _connectionTimer = null!;
         private readonly SemaphoreSlim _connectionCheckGate = new(1, 1);
-        private readonly SnackbarService _snackbarService = new();
         private bool _isCheckingConnection;
-        private bool _hasConnectionSnapshot;
-        private bool _lastCoreConnected;
-        private bool _lastDaemonConnected;
 
         public MainWindow()
         {
             InitializeComponent();
-            _snackbarService.SetSnackbarPresenter(SnackbarPresenter);
-
-            _backend.ConnectionStateChanged += Backend_ConnectionStateChanged;
-            _connectionTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(4) };
-            _connectionTimer.Tick += async (_, _) => await RefreshConnectionStateAsync();
-
             Loaded += MainWindow_Loaded;
             Closed += MainWindow_Closed;
         }
 
         private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
-            // 启动时先按系统主题渲染，待后端连接后再应用保存值。
-            ThemeManager.ApplyTheme("system");
-            RootNavigation.Navigate(typeof(Pages.HomePage));
-            UpdateConnectionUi();
+            _bridge = new UiBridge(this, PushConnectionStateAsync);
+
+            _backend.ConnectionStateChanged += Backend_ConnectionStateChanged;
+
+            _connectionTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(4) };
+            _connectionTimer.Tick += async (_, _) => await RefreshConnectionStateAsync();
             _connectionTimer.Start();
+
+            await InitializeWebViewAsync();
             await RefreshConnectionStateAsync();
         }
 
         private void MainWindow_Closed(object? sender, EventArgs e)
         {
-            _connectionTimer.Stop();
+            _connectionTimer?.Stop();
             _backend.ConnectionStateChanged -= Backend_ConnectionStateChanged;
             _connectionCheckGate.Dispose();
         }
 
+        private async Task InitializeWebViewAsync()
+        {
+            try
+            {
+                await WebView.EnsureCoreWebView2Async();
+                var core = WebView.CoreWebView2;
+                core.Settings.AreDefaultContextMenusEnabled = true;
+                core.Settings.IsStatusBarEnabled = false;
+                core.Settings.AreDevToolsEnabled = true;
+
+                var dist = Path.Combine(AppContext.BaseDirectory, "WebUI");
+                if (Directory.Exists(dist))
+                {
+                    core.SetVirtualHostNameToFolderMapping(VirtualHost, dist, CoreWebView2HostResourceAccessKind.Allow);
+                }
+
+                core.WebMessageReceived += async (_, args) => await OnWebMessageAsync(args);
+
+                // 托管环境（带宿主桥）下，去掉 URL 里的演示参数。
+                core.Navigate($"https://{VirtualHost}/index.html");
+            }
+            catch (Exception ex)
+            {
+                System.Windows.MessageBox.Show($"初始化界面失败：{ex.Message}", "CuckooInterface", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
+            }
+        }
+
+        private async Task OnWebMessageAsync(CoreWebView2WebMessageReceivedEventArgs args)
+        {
+            try
+            {
+                var response = await _bridge.HandleMessageAsync(args.WebMessageAsJson);
+                if (response != null && WebView.CoreWebView2 != null)
+                {
+                    WebView.CoreWebView2.PostWebMessageAsJson(response);
+                }
+            }
+            catch
+            {
+                // 单条消息失败不拖垮宿主。
+            }
+        }
+
         private void Backend_ConnectionStateChanged(object? sender, BackendConnectionStateChangedEventArgs e)
         {
-            if (!Dispatcher.CheckAccess())
-            {
-                _ = Dispatcher.InvokeAsync(UpdateConnectionUi);
-                return;
-            }
-
-            UpdateConnectionUi();
+            _ = PushConnectionStateAsync();
         }
 
         private async Task RefreshConnectionStateAsync()
@@ -75,148 +114,81 @@ namespace CuckooInterfaceUI
             try
             {
                 _isCheckingConnection = true;
-                ReconnectButton.IsEnabled = false;
-                ReconnectButton.Content = "检查中…";
                 await _backend.CheckConnectionAsync();
             }
             finally
             {
                 _isCheckingConnection = false;
-                ReconnectButton.IsEnabled = true;
-                ReconnectButton.Content = "重连";
-                UpdateConnectionUi();
                 _connectionCheckGate.Release();
             }
+
+            await PushConnectionStateAsync();
         }
 
-        private async void ReconnectButton_Click(object sender, RoutedEventArgs e)
+        private async Task PushConnectionStateAsync()
         {
-            ShowToast("正在重连", "正在检查 Core 和 Daemon…");
-            await RefreshConnectionStateAsync();
-        }
-
-        public void ShowBackendUnavailable(string? detail = null)
-        {
-            UpdateConnectionUi();
-            if (!string.IsNullOrWhiteSpace(detail))
+            if (WebView.CoreWebView2 == null) return;
+            var payload = JsonSerializer.Serialize(new
             {
-                GlobalConnectionInfoBar.Message = detail;
-                GlobalConnectionInfoBar.IsOpen = true;
-            }
-        }
-
-        private void UpdateConnectionUi()
-        {
-            var coreConnected = _backend.IsCoreConnected;
-            var daemonConnected = _backend.IsDaemonConnected;
-            var fullyConnected = coreConnected && daemonConnected;
-
-            if (fullyConnected)
-            {
-                GlobalConnectionInfoBar.IsOpen = false;
-                ReconnectButton.Visibility = Visibility.Collapsed;
-
-                if (_hasConnectionSnapshot && (!_lastCoreConnected || !_lastDaemonConnected))
-                    ShowToast("连接已恢复", "Core 和 Daemon 已重新连接。");
-
-                _ = ApplySavedAppearanceAsync();
-            }
-            else
-            {
-                GlobalConnectionInfoBar.IsOpen = true;
-                ReconnectButton.Visibility = Visibility.Visible;
-                GlobalConnectionInfoBar.Severity = !coreConnected && !daemonConnected
-                    ? InfoBarSeverity.Error
-                    : InfoBarSeverity.Warning;
-
-                if (!coreConnected && !daemonConnected)
-                {
-                    GlobalConnectionInfoBar.Title = "后端未连接";
-                    GlobalConnectionInfoBar.Message = "Core、Daemon 未连接，正在自动重试。";
-                }
-                else if (!coreConnected)
-                {
-                    GlobalConnectionInfoBar.Title = "Core 未连接";
-                    GlobalConnectionInfoBar.Message = "部分页面暂不可用，恢复连接后会自动刷新。";
-                }
-                else
-                {
-                    GlobalConnectionInfoBar.Title = "Daemon 未连接";
-                    GlobalConnectionInfoBar.Message = "服务控制暂不可用，恢复连接后会自动重试。";
-                }
-            }
-
-            _hasConnectionSnapshot = true;
-            _lastCoreConnected = coreConnected;
-            _lastDaemonConnected = daemonConnected;
-        }
-
-        /// <summary>
-        /// 从后端读取已保存的外观设置并应用主题与强调色。
-        /// 仅在 Core 首次连接或从断开恢复连接时执行，避免每 4 秒重复拉取。
-        /// </summary>
-        private async Task ApplySavedAppearanceAsync()
-        {
-            if (!_backend.IsCoreConnected) return;
-
+                type = "event",
+                name = "connection",
+                data = new { core = _backend.IsCoreConnected, daemon = _backend.IsDaemonConnected },
+            });
             try
             {
-                var values = await _backend.GetAppearanceSettingsAsync();
-                if (values.TryGetValue("theme", out var themeObj))
-                    ThemeManager.ApplyTheme(themeObj?.ToString() ?? "system");
-                if (values.TryGetValue("accentColor", out var accentObj))
-                    ThemeManager.ApplyAccent(accentObj?.ToString() ?? string.Empty);
-                if (values.TryGetValue("fontScale", out var fontScaleObj) &&
-                    double.TryParse(fontScaleObj?.ToString(), out var fontScale))
-                {
-                    ThemeManager.ApplyFontScale(this, fontScale);
-                }
+                WebView.CoreWebView2.PostWebMessageAsJson(payload);
             }
             catch
             {
-                // 拉取失败时忽略，保持当前主题。
+                // 忽略尚未就绪的 WebView。
             }
         }
 
-        public async Task ShowMessageDialogAsync(string title, object content)
+        // ===== 原生窗口能力（由前端标题栏调用） =====
+
+        [DllImport("user32.dll")]
+        private static extern bool ReleaseCapture();
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
+        private const int WM_NCLBUTTONDOWN = 0xA1;
+        private const int HTCAPTION = 0x2;
+
+        public void BeginWindowDrag()
         {
-            var dialog = new ContentDialog(RootContentDialogHost)
-            {
-                Title = title,
-                Content = content,
-                CloseButtonText = "关闭",
-                DefaultButton = ContentDialogButton.Close,
-                DialogWidth = 480,
-                DialogMaxWidth = 560,
-                DialogMaxHeight = 460
-            };
-            await dialog.ShowAsync();
+            var handle = new WindowInteropHelper(this).Handle;
+            ReleaseCapture();
+            SendMessage(handle, WM_NCLBUTTONDOWN, (IntPtr)HTCAPTION, IntPtr.Zero);
         }
 
-        public async Task<bool> ShowConfirmDialogAsync(string title, object content, string primaryText, string closeText = "取消", bool danger = false)
-        {
-            var appearance = danger ? ControlAppearance.Danger : ControlAppearance.Primary;
-            var dialog = new ContentDialog(RootContentDialogHost)
-            {
-                Title = title,
-                Content = content,
-                PrimaryButtonText = primaryText,
-                CloseButtonText = closeText,
-                DefaultButton = ContentDialogButton.Close,
-                DialogWidth = 460,
-                DialogMaxWidth = 520,
-                DialogMaxHeight = 380,
-                PrimaryButtonAppearance = appearance
-            };
+        public void MinimizeWindow() => WindowState = WindowState.Minimized;
 
-            var result = await dialog.ShowAsync();
-            return result == ContentDialogResult.Primary;
+        public void ToggleMaximizeWindow() =>
+            WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+
+        public void CloseWindow() => Close();
+
+        // ===== 原生文件对话框 =====
+
+        public string? BrowseFile(string? filter, string? title)
+        {
+            var dialog = new OpenFileDialog
+            {
+                Title = string.IsNullOrWhiteSpace(title) ? "选择文件" : title,
+                Filter = string.IsNullOrWhiteSpace(filter) ? "所有文件|*.*" : filter,
+            };
+            return dialog.ShowDialog(this) == true ? dialog.FileName : null;
         }
 
-        public void ShowToast(string title, string message, bool isError = false)
+        public string? BrowseDirectory(string? title)
         {
-            var appearance = isError ? ControlAppearance.Danger : ControlAppearance.Success;
-            _snackbarService.Show(title, message, appearance, TimeSpan.FromSeconds(3.2));
+            var dialog = new OpenFolderDialog
+            {
+                Title = string.IsNullOrWhiteSpace(title) ? "选择文件夹" : title,
+                Multiselect = false,
+            };
+            return dialog.ShowDialog(this) == true ? dialog.FolderName : null;
         }
     }
 }

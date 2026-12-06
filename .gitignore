@@ -161,3 +161,9 @@ desktop.ini
 .workbuddy/
 # Local release package output
 Release/
+
+# ── WebView2 前端（React）──────────────────────────────────────────
+# node_modules 不入库；dist 构建产物随仓库提交，供无 Node 环境的 build.cmd 直接使用。
+node_modules/
+!CuckooInterfaceUI/WebUI/dist/
+!CuckooInterfaceUI/WebUI/dist/**

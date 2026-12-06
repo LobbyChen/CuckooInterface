@@ -15,20 +15,20 @@
     <Using Remove="System.Windows.Forms" />
     <Using Remove="System.Drawing" />
   </ItemGroup>
+
   <ItemGroup>
     <Content Include="icon.ico" />
     <Resource Include="..\icon.png" Link="Assets\icon.png" />
   </ItemGroup>
 
+  <!-- React 前端构建产物：发布时随 UI 一并输出到 WebUI 目录（扁平结构），由 WebView2 虚拟主机加载。 -->
   <ItemGroup>
-    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
-    <PackageReference Include="WPF-UI" Version="3.0.5" />
+    <Content Include="WebUI\dist\**\*" CopyToOutputDirectory="PreserveNewest" Link="WebUI\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Update="Converters\VerticalTextConverter.cs">
-      <Link>VerticalTextConverter.cs</Link>
-    </Compile>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+    <PackageReference Include="WPF-UI" Version="3.0.5" />
   </ItemGroup>
 
 </Project>
