@@ -170,12 +170,28 @@ namespace CuckooInterfaceUI.Services
                         version = ThisVersion,
                         corePipe = _backend.CorePipeName,
                         daemonPipe = _backend.DaemonPipeName,
-                        dataDir = Environment.CurrentDirectory,
+                        dataDir = AppContext.BaseDirectory,
                         demo = false,
                     };
 
                 case "host.status":
                     return new { core = _backend.IsCoreConnected, daemon = _backend.IsDaemonConnected };
+
+                // 托盘「退出」的二次确认：由界面弹窗后回执。
+                case "host.quitState":
+                    return new { pending = await _backend.GetQuitStateAsync() };
+
+                case "host.quitConfirm":
+                {
+                    var confirmed = await _backend.ConfirmQuitAsync();
+                    // 守护进程随后退出，界面没有继续存在的理由。
+                    // 留出一小段时间让本次响应先送回前端，再关闭窗口。
+                    ScheduleWindowClose();
+                    return confirmed;
+                }
+
+                case "host.quitCancel":
+                    return await _backend.CancelQuitAsync();
 
                 case "host.window.drag":
                     _window.BeginWindowDrag();
@@ -223,13 +239,40 @@ namespace CuckooInterfaceUI.Services
             if (!System.IO.File.Exists(config.ConfigPage))
                 throw new InvalidOperationException($"配置页文件不存在：{config.ConfigPage}");
 
-            return PluginConfigWindow.Show(_window, id, config);
+            return PluginConfigWindow.Open(_window, id, config);
+        }
+
+        /// <summary>
+        /// 退出确认后关闭界面窗口。延迟执行是为了让 quitConfirm 的响应先送出去；
+        /// 即使前端没来得及自行关闭，窗口也会收起。
+        /// </summary>
+        private void ScheduleWindowClose()
+        {
+            _ = Task.Delay(600).ContinueWith(_ =>
+            {
+                try
+                {
+                    _window.Dispatcher.Invoke(() => _window.CloseWindow());
+                }
+                catch
+                {
+                    // 窗口可能已经关闭。
+                }
+            }, TaskScheduler.Default);
         }
 
         private static void OpenExternal(string url)
         {
             if (string.IsNullOrWhiteSpace(url)) return;
-            Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+
+            // 只放行 http/https：避免界面被注入后通过自定义协议或 file:// 触发本机程序。
+            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) ||
+                (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
+            {
+                throw new InvalidOperationException("只允许打开 http 或 https 链接。");
+            }
+
+            Process.Start(new ProcessStartInfo(uri.AbsoluteUri) { UseShellExecute = true });
         }
 
         private string ThisVersion =>
@@ -280,18 +323,19 @@ namespace CuckooInterfaceUI.Services
         };
 
         // ===== DTO 投影（去除 WPF Brush 等 UI 专属字段，输出与 Go 端一致的 JSON） =====
-
+        // 所有集合字段都用 ?? 兜底：Go 的 nil 切片会序列化成 null，
+        // System.Text.Json 反序列化时又会覆盖 C# 的初始化器，最终传到前端就是 null。
         private static object ToPluginDto(PluginInfo plugin) => new
         {
-            id = plugin.Id,
-            name = plugin.Name,
-            version = plugin.Version,
-            description = plugin.Description,
-            runtimeType = plugin.RuntimeType,
+            id = plugin.Id ?? string.Empty,
+            name = plugin.Name ?? string.Empty,
+            version = plugin.Version ?? string.Empty,
+            description = plugin.Description ?? string.Empty,
+            runtimeType = plugin.RuntimeType ?? string.Empty,
             type = plugin.Type.ToString().ToLowerInvariant(),
-            author = plugin.Author,
-            providedEvents = plugin.ProvidedEvents,
-            listeners = plugin.Listeners,
+            author = plugin.Author ?? string.Empty,
+            providedEvents = plugin.ProvidedEvents ?? new List<string>(),
+            listeners = plugin.Listeners ?? new List<string>(),
             hasConfigPage = plugin.HasConfigPage,
             isEnabled = plugin.IsEnabled,
             isLoaded = plugin.IsLoaded,
@@ -315,20 +359,20 @@ namespace CuckooInterfaceUI.Services
 
         private static object ToRuntimeDto(RuntimeInfo info) => new
         {
-            kernelId = info.KernelId,
-            name = info.Name,
-            kernelVersion = info.KernelVersion,
-            runtime = info.Runtime,
-            status = info.Status,
+            kernelId = info.KernelId ?? string.Empty,
+            name = info.Name ?? string.Empty,
+            kernelVersion = info.KernelVersion ?? string.Empty,
+            runtime = info.Runtime ?? string.Empty,
+            status = info.Status ?? "stopped",
             initialized = info.Initialized,
             loopStarted = info.LoopStarted,
-            runtimeVersion = info.RuntimeVersion,
-            home = info.Home,
-            source = info.Source,
+            runtimeVersion = info.RuntimeVersion ?? string.Empty,
+            home = info.Home ?? string.Empty,
+            source = info.Source ?? string.Empty,
             embedded = info.Embedded,
             pluginCount = info.PluginCount,
-            capabilities = info.Capabilities,
-            lastError = info.LastError,
+            capabilities = info.Capabilities ?? new List<string>(),
+            lastError = info.LastError ?? string.Empty,
         };
 
         // ===== 响应封装 =====

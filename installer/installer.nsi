@@ -91,6 +91,11 @@ Section "MainSection" SEC01
   File "..\bin\*.dll"
   File "..\bin\*.json"
 
+  ; React 前端（WebView2 虚拟主机加载）
+  SetOutPath "$INSTDIR\WebUI"
+  File /r "..\bin\WebUI\*.*"
+  SetOutPath "$INSTDIR"
+
   ; WebView2 原生加载器与其他 runtimes 资源
   SetOutPath "$INSTDIR\runtimes"
   File /r "..\bin\runtimes\*.*"

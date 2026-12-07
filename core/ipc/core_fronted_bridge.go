@@ -69,6 +69,7 @@ func (ipc *CoreIpcInterface) Init(km *plugin_manager.KernelManager, pfm *plugin_
 			MethodClearLogs:                func(_ json.RawMessage) (json.RawMessage, error) { return ipc.handleClearLogs() },
 			MethodGetSettingsPanel:         func(_ json.RawMessage) (json.RawMessage, error) { return ipc.handleGetSettingsPanel() },
 			MethodGetAppearanceSettings:    func(_ json.RawMessage) (json.RawMessage, error) { return ipc.handleGetAppearanceSettings() },
+			MethodCorePing:                 func(_ json.RawMessage) (json.RawMessage, error) { return ipc.handlePing() },
 			MethodSaveSettings:             ipc.handleSaveSettings,
 			MethodGetRuntimes:              func(_ json.RawMessage) (json.RawMessage, error) { return ipc.handleGetRuntimes() },
 			MethodGetRuntimeState:          ipc.handleGetRuntimeState,
@@ -197,9 +198,12 @@ func (ipc *CoreIpcInterface) handleGetOverview() (json.RawMessage, error) {
 	for _, p := range loaded {
 		loadedSet[p.PluginID] = true
 	}
-	active = len(loaded)
 	// Kernel 由 KernelManager 管理，已初始化即视为活跃内核。
 	activeKernels = len(ipc.km.GetInitKernelPlugins())
+
+	// 口径与 getPlugins 保持一致：PluginManager 只统计 Base/Active，
+	// 已初始化的 Kernel 也要计入活跃数，否则概览与插件页的运行数会互相矛盾。
+	active = len(loaded) + activeKernels
 
 	// 事件统计：今日事件数读取 EventBus 维护的计数变量
 	errorCount := 0
@@ -255,6 +259,10 @@ func (ipc *CoreIpcInterface) handleGetPlugins() (json.RawMessage, error) {
 			RuntimeType: f.Meta.RuntimeType,
 			IsEnabled:   enabledKernelIDs[f.Meta.ID],
 			IsLoaded:    false,
+			// 未加载的插件没有事件集合。显式初始化为空切片，
+			// 避免 nil 被序列化成 null 让前端数组操作崩溃。
+			ProvidedEvents: []string{},
+			Listeners:      []string{},
 		}
 		// 只有声明且文件存在的 config_page 才算可配置，前端据此决定是否展示配置入口。
 		if _, ok := f.ConfigPagePath(); ok {
@@ -571,6 +579,12 @@ func (ipc *CoreIpcInterface) handleGetSettingsPanel() (json.RawMessage, error) {
 
 func (ipc *CoreIpcInterface) handleGetAppearanceSettings() (json.RawMessage, error) {
 	return json.Marshal(config.GetAppearanceSettings())
+}
+
+// handlePing 是最轻量的探活：只回一个固定值。
+// 界面心跳不应触发完整设置面板的构建与序列化（Core 的管道是串行处理的）。
+func (ipc *CoreIpcInterface) handlePing() (json.RawMessage, error) {
+	return json.Marshal("pong")
 }
 
 func (ipc *CoreIpcInterface) handleSaveSettings(params json.RawMessage) (json.RawMessage, error) {
