@@ -1,0 +1,131 @@
+<!-- Copyright (C) 2026 LobbyChen -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!--
+  启动画面：独立顶层窗口，覆盖 WebView2 冷启动的那 1~2 秒。
+  WebView2 是 HWND 宿主，同层 WPF 元素无法叠在它上面，所以启动观感只能放在
+  另一个窗口里；它不激活、不进任务栏，主窗口首帧就绪后淡出关闭。
+-->
+<Window x:Class="CuckooInterfaceUI.SplashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CuckooInterface"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Focusable="False"
+        WindowStartupLocation="Manual"
+        SnapsToDevicePixels="True">
+
+    <Window.Resources>
+        <!-- 每个元素占据整个环形容器，靠自身旋转定位到 51.43° 的整数倍上。 -->
+        <Style x:Key="ElementImage" TargetType="Image">
+            <Setter Property="Width" Value="30" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="0,6,0,0" />
+            <Setter Property="Stretch" Value="Uniform" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="RenderOptions.BitmapScalingMode" Value="HighQuality" />
+        </Style>
+        <Style x:Key="ElementHolder" TargetType="Grid">
+            <Setter Property="Width" Value="320" />
+            <Setter Property="Height" Value="320" />
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#07080A">
+        <!-- 极淡的同心环，给元素一个落脚的参照 -->
+        <Ellipse Width="300" Height="300" Stroke="#FFFFFF" StrokeThickness="1" Opacity="0.05"
+                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+        <Ellipse Width="196" Height="196" Stroke="#FFFFFF" StrokeThickness="1" Opacity="0.035"
+                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+        <!-- 元素环：整体缓慢旋转 -->
+        <Grid x:Name="Ring" Width="320" Height="320" HorizontalAlignment="Center" VerticalAlignment="Center"
+              RenderTransformOrigin="0.5,0.5">
+            <Grid.RenderTransform>
+                <RotateTransform x:Name="RingRotate" Angle="0" />
+            </Grid.RenderTransform>
+
+            <!-- 从左到右：火 · 水 · 风 · 雷 · 草 · 冰 · 岩 -->
+            <Grid Style="{StaticResource ElementHolder}">
+                <Grid.RenderTransform>
+                    <RotateTransform Angle="0" />
+                </Grid.RenderTransform>
+                <Image x:Name="El0" Style="{StaticResource ElementImage}" Source="Assets/elements/pyro.png" />
+            </Grid>
+
+            <Grid Style="{StaticResource ElementHolder}">
+                <Grid.RenderTransform>
+                    <RotateTransform Angle="51.4286" />
+                </Grid.RenderTransform>
+                <Image x:Name="El1" Style="{StaticResource ElementImage}" Source="Assets/elements/hydro.png" />
+            </Grid>
+
+            <Grid Style="{StaticResource ElementHolder}">
+                <Grid.RenderTransform>
+                    <RotateTransform Angle="102.857" />
+                </Grid.RenderTransform>
+                <Image x:Name="El2" Style="{StaticResource ElementImage}" Source="Assets/elements/anemo.png" />
+            </Grid>
+
+            <Grid Style="{StaticResource ElementHolder}">
+                <Grid.RenderTransform>
+                    <RotateTransform Angle="154.286" />
+                </Grid.RenderTransform>
+                <Image x:Name="El3" Style="{StaticResource ElementImage}" Source="Assets/elements/electro.png" />
+            </Grid>
+
+            <Grid Style="{StaticResource ElementHolder}">
+                <Grid.RenderTransform>
+                    <RotateTransform Angle="205.714" />
+                </Grid.RenderTransform>
+                <Image x:Name="El4" Style="{StaticResource ElementImage}" Source="Assets/elements/dendro.png" />
+            </Grid>
+
+            <Grid Style="{StaticResource ElementHolder}">
+                <Grid.RenderTransform>
+                    <RotateTransform Angle="257.143" />
+                </Grid.RenderTransform>
+                <Image x:Name="El5" Style="{StaticResource ElementImage}" Source="Assets/elements/cryo.png" />
+            </Grid>
+
+            <Grid Style="{StaticResource ElementHolder}">
+                <Grid.RenderTransform>
+                    <RotateTransform Angle="308.571" />
+                </Grid.RenderTransform>
+                <Image x:Name="El6" Style="{StaticResource ElementImage}" Source="Assets/elements/geo.png" />
+            </Grid>
+        </Grid>
+
+        <!-- 中心：应用标识与进度条 -->
+        <StackPanel x:Name="Core" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Width="260" Opacity="0">
+            <Image Source="Assets/icon.png" Width="44" Height="44" RenderOptions.BitmapScalingMode="HighQuality">
+                <Image.Effect>
+                    <DropShadowEffect BlurRadius="24" ShadowDepth="0" Opacity="0.6" Color="#000000" />
+                </Image.Effect>
+            </Image>
+
+            <TextBlock Text="CuckooInterface" Margin="0,14,0,0" HorizontalAlignment="Center"
+                       FontSize="13" FontWeight="SemiBold" Foreground="#E3E5E9" />
+
+            <Grid Margin="0,16,0,0" Height="3" Width="140">
+                <Border CornerRadius="2" Background="#1B1D22" />
+                <Border x:Name="ProgressBar" Width="46" CornerRadius="2" HorizontalAlignment="Left" Background="#5C5F68">
+                    <Border.RenderTransform>
+                        <TranslateTransform x:Name="ProgressShift" X="0" />
+                    </Border.RenderTransform>
+                </Border>
+            </Grid>
+        </StackPanel>
+
+        <TextBlock Text="正在加载界面" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                   Margin="0,0,0,26" FontSize="10.5" Foreground="#3A3C42" />
+    </Grid>
+</Window>

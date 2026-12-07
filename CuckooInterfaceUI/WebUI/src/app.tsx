@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { GlassCard, GlassBadge, GlassButton } from '@/components/liquid-glass'
+import { GlassDialog, GlassDialogClose, GlassDialogContent, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle } from '@/components/liquid-glass/glass-dialog'
 import { GlassToaster } from '@/components/liquid-glass/glass-toast'
-import { isDemo, onHostEvent, rpc, hostWindow } from './bridge'
+import { hostInfo, isDemo, notifyBackendReady, onHostEvent, rpc, hostWindow } from './bridge'
 import { AppContext, type ThemeMode } from './state'
 import { Icon, type IconName } from './ui/icons'
 import { cn } from './ui/kit'
+import { ErrorBoundary } from './ui/ErrorBoundary'
 import type { ConnectionState } from './types'
 
 import HomePage from './pages/home'
@@ -48,10 +50,23 @@ const PAGES: Record<PageId, () => React.JSX.Element> = {
   about: AboutPage,
 }
 
+const PAGE_LABEL: Record<PageId, string> = {
+  home: '概览',
+  plugins: '插件',
+  config: '配置',
+  events: '事件',
+  logs: '日志',
+  settings: '设置',
+  about: '关于',
+}
+
 export default function App() {
   const [page, setPage] = useState<PageId>(initialPage)
   const [connection, setConnection] = useState<ConnectionState>({ core: false, daemon: false })
   const [checking, setChecking] = useState(true)
+  const [quitOpen, setQuitOpen] = useState(false)
+  // 版本号取自宿主程序集（host.info），避免前端硬编码与发布版本脱节。
+  const [version, setVersion] = useState('')
 
   const [theme, setTheme] = useState<ThemeMode>(() => {
     const stored = window.localStorage.getItem('cuckoo.theme')
@@ -67,17 +82,30 @@ export default function App() {
       const resolved = theme === 'system' ? (media.matches ? 'dark' : 'light') : theme
       document.documentElement.dataset.theme = resolved
       const meta = document.querySelector('meta[name="theme-color"]')
-      meta?.setAttribute('content', resolved === 'dark' ? '#07080a' : '#fbfbfc')
+      meta?.setAttribute('content', resolved === 'dark' ? '#0b0b0d' : '#f4f1ea')
     }
     apply()
     media.addEventListener('change', apply)
     window.localStorage.setItem('cuckoo.theme', theme)
-    return () => media.removeEventListener('change', apply)
+
+    // 液态玻璃的颜色是引擎按背景亮度算出来再画上去的：WebView2 里切换主题后，
+    // 已经挂载的玻璃偶尔保留旧色调（浅色主题下卡片仍是深灰）。触发一次 resize
+    // 让引擎按新的 data-theme 重算并重绘。
+    const repaint = window.setTimeout(() => window.dispatchEvent(new Event('resize')), 80)
+
+    return () => {
+      media.removeEventListener('change', apply)
+      window.clearTimeout(repaint)
+    }
   }, [theme])
 
   useEffect(() => {
-    document.documentElement.style.setProperty('--brand', accent)
-    document.documentElement.style.setProperty('--ring', accent)
+    const root = document.documentElement
+    root.style.setProperty('--brand', accent)
+    root.style.setProperty('--ring', accent)
+    // 与本主题底色混合后的浅色，用于选中背景与指示条，避免纯色块过于刺眼。
+    root.style.setProperty('--brand-soft', `color-mix(in srgb, ${accent} 18%, transparent)`)
+    root.style.setProperty('--brand-line', `color-mix(in srgb, ${accent} 55%, transparent)`)
     window.localStorage.setItem('cuckoo.accent', accent)
   }, [accent])
 
@@ -85,6 +113,21 @@ export default function App() {
     document.documentElement.style.fontSize = `${Math.round(16 * fontScale * 100) / 100}px`
     window.localStorage.setItem('cuckoo.scale', String(fontScale))
   }, [fontScale])
+
+  /* ── 版本号 ─────────────────────────────────────────────────────── */
+  useEffect(() => {
+    let alive = true
+    void hostInfo()
+      .then((info) => {
+        if (!alive) return
+        const value = String(info?.version ?? '').trim()
+        if (value) setVersion(value)
+      })
+      .catch(() => undefined)
+    return () => {
+      alive = false
+    }
+  }, [])
 
   /* ── 连接状态 ───────────────────────────────────────────────────── */
   const refreshConnection = useCallback(async () => {
@@ -105,10 +148,11 @@ export default function App() {
       void rpc<ConnectionState>('host.status')
         .then(setConnection)
         .catch(() => setConnection({ core: false, daemon: false }))
-    }, 4000)
+    }, 3000)
 
     const off = onHostEvent((event) => {
       if (event.type === 'connection') setConnection(event.data as ConnectionState)
+      if (event.type === 'quitRequest') setQuitOpen(true)
     })
     return () => {
       window.clearInterval(timer)
@@ -116,21 +160,30 @@ export default function App() {
     }
   }, [refreshConnection])
 
-  // 从 Core 读取已保存的外观设置，覆盖本地默认值。
+  // Core 从离线恢复时，让所有页面重新拉取数据。
+  const wasConnected = useRef(false)
+  useEffect(() => {
+    if (connection.core && !wasConnected.current) notifyBackendReady()
+    wasConnected.current = connection.core
+  }, [connection.core])
+
+  // 从 Core 读取已保存的外观设置。Core 是权威来源，本地缓存只用于冷启动首帧。
   useEffect(() => {
     let alive = true
-    void rpc<Record<string, unknown>>('getAppearanceSettings')
+    void rpc<{ theme: string; accentColor: string; fontScale: number }>('getAppearanceSettings')
       .then((appearance) => {
         if (!alive || !appearance) return
         const savedTheme = String(appearance.theme ?? '')
-        if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'system') {
-          if (!window.localStorage.getItem('cuckoo.theme')) setTheme(savedTheme)
-        }
+        if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'system') setTheme(savedTheme)
+
         const savedAccent = String(appearance.accentColor ?? '')
-        if (/^#[0-9a-f]{6}$/i.test(savedAccent) && !window.localStorage.getItem('cuckoo.accent')) setAccent(savedAccent)
+        if (/^#[0-9a-f]{6}$/i.test(savedAccent)) setAccent(savedAccent)
+
+        // Core 存的是百分数（100 = 100%），本地缓存是倍率（1.0 = 100%）。
         const savedScale = Number(appearance.fontScale)
-        if (Number.isFinite(savedScale) && savedScale >= 0.8 && savedScale <= 1.4) {
-          if (!window.localStorage.getItem('cuckoo.scale')) setFontScale(savedScale)
+        if (Number.isFinite(savedScale)) {
+          const ratio = savedScale > 10 ? savedScale / 100 : savedScale
+          if (ratio >= 0.8 && ratio <= 1.4) setFontScale(ratio)
         }
       })
       .catch(() => undefined)
@@ -146,6 +199,7 @@ export default function App() {
   const context = useMemo(
     () => ({
       demo: isDemo,
+      version,
       connection,
       checking,
       refreshConnection,
@@ -157,12 +211,24 @@ export default function App() {
       setFontScale,
       navigate: (next: string) => setPage(next as PageId),
     }),
-    [connection, checking, refreshConnection, theme, accent, fontScale],
+    [connection, checking, refreshConnection, theme, accent, fontScale, version],
   )
 
   const Page = PAGES[page]
   const coreOk = connection.core
   const daemonOk = connection.daemon
+
+  const confirmQuit = useCallback(() => {
+    setQuitOpen(false)
+    void rpc('host.quitConfirm').catch(() => undefined)
+    // 守护进程会随之退出；无论回执是否到达，界面都自行收起。
+    window.setTimeout(() => hostWindow.close(), 900)
+  }, [])
+
+  const cancelQuit = useCallback(() => {
+    setQuitOpen(false)
+    void rpc('host.quitCancel').catch(() => undefined)
+  }, [])
 
   return (
     <AppContext.Provider value={context}>
@@ -182,7 +248,7 @@ export default function App() {
             <img src="./icon.png" alt="" className="size-5 rounded-[5px]" draggable={false} />
             <span className="text-[12.5px] font-semibold tracking-[-0.005em]">CuckooInterface</span>
             <span className="rounded-full border border-border px-1.5 py-[1px] font-mono text-[10px] leading-[14px] text-muted-foreground">
-              v1.0.0
+              {version ? `v${version}` : 'v—'}
             </span>
             {isDemo ? (
               <span className="rounded-full bg-warn/12 px-1.5 py-[1px] text-[10px] leading-[14px] text-warn">预览数据</span>
@@ -206,64 +272,46 @@ export default function App() {
           <NavRail page={page} onNavigate={setPage} coreOk={coreOk} daemonOk={daemonOk} />
 
           <main className="page-scroll min-w-0 flex-1 overflow-y-auto overflow-x-hidden">
-            <div key={page} className="page-enter mx-auto w-full max-w-[1120px] px-4 pt-1 pb-6">
-              <Page />
+            <div key={page} className="page-enter mx-auto w-full max-w-[1360px] px-4 pt-1 pb-6 xl:px-6">
+              <ErrorBoundary label={PAGE_LABEL[page]} resetKey={page}>
+                <Page />
+              </ErrorBoundary>
             </div>
           </main>
         </div>
 
         <GlassToaster side="bottom" align="end" title="通知" labels={{ less: '收起', clear: '清空' }} />
+
+        {/* 托盘「退出」的二次确认：宿主收到请求后推事件，这里用液态玻璃弹窗接管。 */}
+        <GlassDialog alert open={quitOpen} onOpenChange={(open: boolean) => !open && cancelQuit()}>
+          <GlassDialogContent>
+            <GlassDialogTitle>退出 CuckooInterface</GlassDialogTitle>
+            <GlassDialogDescription>
+              将停止 Core 与后台守护进程，随后应用退出。插件与配置会保留，下次启动可继续使用。
+            </GlassDialogDescription>
+            <GlassDialogFooter>
+              <GlassDialogClose onClick={cancelQuit}>取消</GlassDialogClose>
+              <GlassDialogClose variant="destructive" onClick={confirmQuit}>
+                退出
+              </GlassDialogClose>
+            </GlassDialogFooter>
+          </GlassDialogContent>
+        </GlassDialog>
       </div>
     </AppContext.Provider>
   )
 }
 
 /* ── 背景 ─────────────────────────────────────────────────────────────── */
+/* 纯色底 + 方格线条：玻璃需要可折射的高频细节，但不需要彩色光斑。 */
 
 function Backdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(120% 90% at 12% 0%, color-mix(in srgb, #4f7cff 16%, transparent) 0%, transparent 55%), radial-gradient(100% 80% at 88% 4%, color-mix(in srgb, #35d6a8 12%, transparent) 0%, transparent 52%), radial-gradient(90% 70% at 50% 100%, color-mix(in srgb, #8b7cf6 12%, transparent) 0%, transparent 60%)',
-        }}
-      />
-      <div
-        className="absolute rounded-full"
-        style={{ width: 620, height: 620, left: '-10%', top: '-16%', background: '#3f6dff', opacity: 0.28, filter: 'blur(80px)' }}
-      />
-      <div
-        className="absolute rounded-full"
-        style={{ width: 520, height: 520, right: '-8%', top: '-6%', background: '#2fd3a5', opacity: 0.24, filter: 'blur(80px)' }}
-      />
-      <div
-        className="absolute rounded-full"
-        style={{ width: 700, height: 460, left: '28%', bottom: '-22%', background: '#8b6cf6', opacity: 0.2, filter: 'blur(90px)' }}
-      />
-      <div
-        className="absolute rounded-full"
-        style={{ width: 420, height: 420, left: '58%', top: '22%', background: '#f5a0c0', opacity: 0.12, filter: 'blur(70px)' }}
-      />
+      <div className="absolute inset-0 bg-[var(--background)]" />
       <div className="backdrop-grid" />
-      <div
-        className="absolute rounded-full"
-        style={{ width: 9, height: 9, left: '12%', top: '30%', background: '#ffffff', opacity: 0.5, boxShadow: '0 0 18px 4px rgba(255,255,255,0.55)' }}
-      />
-      <div
-        className="absolute rounded-full"
-        style={{ width: 7, height: 7, left: '44%', top: '58%', background: '#7cc4ff', opacity: 0.6, boxShadow: '0 0 14px 3px rgba(124,196,255,0.6)' }}
-      />
-      <div
-        className="absolute rounded-full"
-        style={{ width: 6, height: 6, left: '78%', top: '24%', background: '#ffffff', opacity: 0.45, boxShadow: '0 0 12px 3px rgba(255,255,255,0.5)' }}
-      />
-      <div
-        className="absolute rounded-full"
-        style={{ width: 8, height: 8, left: '66%', top: '72%', background: '#ffc9e0', opacity: 0.5, boxShadow: '0 0 16px 4px rgba(255,201,224,0.5)' }}
-      />
-      <div className="grain" />
+      <div className="backdrop-grid backdrop-grid--fine" />
+      <div className="backdrop-vignette" />
     </div>
   )
 }
@@ -350,10 +398,12 @@ function NavItem({
       pull={false}
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
+      data-nav-item=""
+      data-active={active ? 'true' : 'false'}
       className={cn(
-        'h-9 w-full justify-start gap-2.5 rounded-[11px] px-3 text-[13px] font-medium [&_svg]:size-[15px]',
+        'nav-item h-9 w-full justify-start gap-2.5 rounded-[11px] px-3 text-[13px] font-medium transition-colors duration-200 [&_svg]:size-[15px]',
         active
-          ? 'bg-white/72 text-neutral-900 shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-white/14 dark:text-white'
+          ? 'bg-white/72 shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-white/14'
           : 'text-foreground/65 hover:text-foreground',
       )}
       icon={<Icon name={item.icon} size={15} />}

@@ -13,7 +13,12 @@
              MinWidth="960" MinHeight="600"
              WindowStartupLocation="CenterScreen"
              ExtendsContentIntoTitleBar="True"
-             WindowBackdropType="Mica">
+             Background="#07080A"
+             WindowBackdropType="None">
+    <!-- WebView2 是 HWND 宿主，WPF 元素无法叠在它上面（airspace 限制）；
+         而隐藏后重新显示会导致渲染表面失效（整窗全黑）。因此不做显隐切换：
+         启动观感由 index.html 内联的七元素动画承担，WebView2 默认背景设为同色，
+         窗口出现到首帧之间不会闪白。 -->
     <Grid>
         <wv2:WebView2 x:Name="WebView" />
     </Grid>

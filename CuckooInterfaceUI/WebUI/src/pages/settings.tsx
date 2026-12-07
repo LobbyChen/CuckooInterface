@@ -22,7 +22,8 @@ export default function SettingsPage() {
   const panel = useAsync<SettingPanel>(() => rpc('getSettingsPanel'), [])
   const [values, setValues] = useState<SettingValues>({})
   const [baseline, setBaseline] = useState<SettingValues>({})
-  const [savedAppearance, setSavedAppearance] = useState({ theme: 'dark' as ThemeMode, accent: '#3291FF', scale: 1 })
+  // 基线取当前应用值：否则页面一打开就会显示「有未保存的更改」。
+  const [savedAppearance, setSavedAppearance] = useState({ theme, accent, scale: fontScale })
 
   useEffect(() => {
     if (!panel.data) return
@@ -30,11 +31,6 @@ export default function SettingsPage() {
     setValues(initial)
     setBaseline(initial)
   }, [panel.data])
-
-  useEffect(() => {
-    // 首次加载时记录远端已保存的外观，作为未保存判断的基线。
-    setSavedAppearance((prev) => ({ ...prev, accent: prev.accent }))
-  }, [])
 
   const settingChanges = useMemo(() => changedKeys(panel.data, values), [panel.data, values])
   const appearanceDirty =

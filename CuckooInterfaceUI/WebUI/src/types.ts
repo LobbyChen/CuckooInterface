@@ -212,5 +212,6 @@ export interface ConnectionState {
 
 export type HostEvent =
   | { type: 'connection'; data: ConnectionState }
+  | { type: 'quitRequest'; data?: unknown }
   | { type: 'theme'; data: { theme: 'light' | 'dark' | 'system'; accent: string; fontScale: number } }
   | { type: 'toast'; data: { kind: 'info' | 'success' | 'warning' | 'error'; title?: string; message: string } }

@@ -5,6 +5,8 @@ export type ThemeMode = 'light' | 'dark' | 'system'
 
 export interface AppState {
   demo: boolean
+  /** 宿主程序集版本（host.info），未取到时为空串。 */
+  version: string
   connection: ConnectionState
   checking: boolean
   refreshConnection: () => void

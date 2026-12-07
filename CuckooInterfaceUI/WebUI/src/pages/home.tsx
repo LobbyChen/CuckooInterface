@@ -44,6 +44,8 @@ export default function HomePage() {
     try {
       await rpc('togglePlugin', { id: plugin.id, enabled: next })
       notify('success', next ? `${plugin.name} 已启用` : `${plugin.name} 已禁用`)
+      // 顶部统计卡来自 getOverview，与列表是两份数据，切换后必须一起刷新。
+      overview.reload()
     } catch (error) {
       plugins.setData(list)
       notifyError(error, '切换插件状态失败')
@@ -104,10 +106,11 @@ export default function HomePage() {
         </Panel>
       ) : null}
 
-      <div className="grid grid-cols-4 gap-3">
+      {/* 统计卡按可用宽度自动排布：宽屏 4 列、窄窗 3/2 列，不再固定列数导致溢出。 */}
+      <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(170px,1fr))]">
         {overview.loading || !stats ? (
           [0, 1, 2, 3].map((index) => (
-            <Panel key={index} className="p-4">
+            <Panel key={index} className="min-w-0 p-4">
               <Skeleton className="h-3 w-16" />
               <Skeleton className="mt-3 h-7 w-10" />
               <Skeleton className="mt-3 h-2.5 w-24" />
@@ -141,8 +144,9 @@ export default function HomePage() {
         )}
       </div>
 
-      <div className="mt-3 grid grid-cols-[1.55fr_1fr] gap-3">
-        <Panel className="p-5">
+      {/* 主区：窄窗口单列堆叠，宽窗口左右分栏。 */}
+      <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+        <Panel className="min-w-0 p-5">
           <SectionTitle
             icon="plugin"
             title="我的插件"
@@ -182,7 +186,8 @@ export default function HomePage() {
                       <span className="truncate text-[13px] font-medium">{plugin.name}</span>
                       <KindTag kind={plugin.type} />
                     </div>
-                    <p className="truncate text-[11.5px] text-muted-foreground">
+                    {/* 介绍自动换行，最多两行，保证紧凑列表里也能读到完整语义。 */}
+                    <p className="mt-0.5 line-clamp-2 break-words text-[11.5px] leading-snug text-muted-foreground">
                       {plugin.description || plugin.id}
                     </p>
                   </div>

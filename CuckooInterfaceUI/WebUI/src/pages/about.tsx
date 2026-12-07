@@ -29,7 +29,7 @@ const LINKS = [
 ]
 
 export default function AboutPage() {
-  const { demo } = useApp()
+  const { demo, version } = useApp()
 
   return (
     <div>
@@ -41,7 +41,9 @@ export default function AboutPage() {
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
               <h2 className="text-[24px] font-semibold tracking-[-0.015em]">CuckooInterface</h2>
-              <span className="rounded-full border border-border px-2 py-[2px] font-mono text-[10.5px] text-muted-foreground">v1.0.0</span>
+              <span className="rounded-full border border-border px-2 py-[2px] font-mono text-[10.5px] text-muted-foreground">
+                {version ? `v${version}` : 'v—'}
+              </span>
               {demo ? <span className="rounded-full bg-warn/12 px-2 py-[2px] text-[10.5px] text-warn">预览数据</span> : null}
             </div>
             <p className="mt-1 text-[13.5px] text-muted-foreground">面向电教场景的下一代插件平台。</p>

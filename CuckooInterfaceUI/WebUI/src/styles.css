@@ -32,24 +32,29 @@
   --ease-css: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
-/* 站点令牌：玻璃从最近的不透明背景取色，因此所有预览都坐在 --stage 上。 */
+/* 站点令牌：玻璃从最近的不透明背景取色，因此所有预览都坐在 --stage 上。
+   背景保持纯色（米白 / 黑灰），玻璃的层次完全由方格线与阴影提供。 */
 :root {
-  --background: #fbfbfc;
-  --foreground: #0b0b0c;
-  --muted: #f3f3f5;
-  --muted-foreground: #5e5f66;
-  --faint: #6e6e75;
-  --border: rgba(0, 0, 0, 0.08);
-  --border-strong: rgba(0, 0, 0, 0.14);
-  --stage: #ececee;
-  --code: #f6f6f7;
-  --surface: #ffffff;
+  --background: #f4f1ea;
+  --foreground: #16151a;
+  --muted: #ece8df;
+  --muted-foreground: #5c5a55;
+  --faint: #6c6a64;
+  --border: rgba(24, 22, 18, 0.1);
+  --border-strong: rgba(24, 22, 18, 0.17);
+  --stage: #eae5db;
+  --code: #f0ece4;
+  --surface: #faf8f3;
 
   --brand: #2f7cf6;
   --ring: #2788f5;
 
-  --rail: rgba(10, 20, 40, 0.075);
-  --node: rgba(10, 20, 40, 0.2);
+  --rail: rgba(28, 24, 18, 0.075);
+  --node: rgba(28, 24, 18, 0.2);
+
+  /* 方格线：浅色主题用暖黑，深色主题用冷白。 */
+  --grid-fine: rgba(28, 24, 18, 0.055);
+  --grid-major: rgba(28, 24, 18, 0.1);
 
   /* 语义色 */
   --ok: #0f7a4f;
@@ -72,22 +77,25 @@
 }
 
 [data-theme='dark'] {
-  --background: #07080a;
+  --background: #0b0b0d;
   --foreground: #f2f3f5;
-  --muted: #131416;
+  --muted: #16161a;
   --muted-foreground: #9a9ba4;
   --faint: #7c7d85;
   --border: rgba(255, 255, 255, 0.075);
   --border-strong: rgba(255, 255, 255, 0.14);
-  --stage: #101114;
-  --code: #0c0d0f;
-  --surface: #0d0e10;
+  --stage: #101012;
+  --code: #0e0e11;
+  --surface: #111114;
 
   --brand: #3291ff;
   --ring: #3291ff;
 
   --rail: rgba(220, 230, 255, 0.08);
   --node: rgba(220, 230, 255, 0.24);
+
+  --grid-fine: rgba(255, 255, 255, 0.042);
+  --grid-major: rgba(255, 255, 255, 0.075);
 
   --ok: #4fd6a0;
   --warn: #f2c27b;
@@ -219,67 +227,117 @@
   app-region: no-drag;
 }
 
-/* ── 背景：玻璃必须折射到东西，否则看起来只是一层灰 ───────────────────── */
-@keyframes aurora-drift {
-  0% {
-    transform: translate3d(-4%, -2%, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(5%, 3%, 0) scale(1.08);
-  }
-  100% {
-    transform: translate3d(-4%, -2%, 0) scale(1);
-  }
-}
-
-@keyframes aurora-breathe {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 0.85;
-  }
-}
-
-.aurora-blob {
-  position: absolute;
-  border-radius: 999px;
-  filter: blur(72px);
-  will-change: transform, opacity;
-  animation:
-    aurora-drift 28s var(--ease-in-out) infinite,
-    aurora-breathe 14s var(--ease-in-out) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .aurora-blob {
-    animation: none;
-  }
-}
-
-/* 细颗粒：让大块渐变不出现色带，也让玻璃边缘有可折射的细节。 */
-.grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.14;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-}
-
-/* 高频细节：细网格线让玻璃有可折射的边，否则平滑渐变几乎看不出弯曲。 */
+/* ── 背景：纯色 + 方格 ────────────────────────────────────────────────── */
+/* 双层方格（细格 24px / 主格 96px）：玻璃折射时需要高频细节，纯色底本身不提供，
+   方格既满足折射又符合"纯色 + 格子"的视觉要求。 */
 .backdrop-grid {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.12;
   background-image:
-    linear-gradient(to right, var(--foreground) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--foreground) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(120% 90% at 50% 20%, #000 0%, transparent 88%);
-  -webkit-mask-image: radial-gradient(120% 90% at 50% 20%, #000 0%, transparent 88%);
+    linear-gradient(to right, var(--grid-fine) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-fine) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(130% 100% at 50% 0%, #000 0%, rgba(0, 0, 0, 0.72) 55%, rgba(0, 0, 0, 0.45) 100%);
+  -webkit-mask-image: radial-gradient(130% 100% at 50% 0%, #000 0%, rgba(0, 0, 0, 0.72) 55%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.backdrop-grid--fine {
+  background-image:
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* 边缘轻微压暗，让方格在四周自然收住。 */
+.backdrop-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 50% -10%, transparent 40%, rgba(0, 0, 0, 0.18) 100%),
+    linear-gradient(to bottom, transparent 62%, rgba(0, 0, 0, 0.16) 100%);
+}
+
+[data-theme='light'] .backdrop-vignette {
+  background:
+    radial-gradient(120% 80% at 50% -10%, transparent 40%, rgba(90, 80, 60, 0.1) 100%),
+    linear-gradient(to bottom, transparent 62%, rgba(90, 80, 60, 0.07) 100%);
+}
+
+/* ── 页面切换 ────────────────────────────────────────────────────────── */
+/* 内容区随导航切换重挂载：短距离上移 + 淡入，节奏取 kit 的 --ease-out。
+   位移只有 6px，避免在玻璃卡片上产生明显的整体抖动。 */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-enter {
+  animation: page-enter 260ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+}
+
+/* ── 强调色 ──────────────────────────────────────────────────────────── */
+/* accent 之前只影响选区与焦点环，切换后几乎看不到变化。把它接到三个
+   真正可见的位置：导航选中指示条、Tabs 高亮胶囊、主要操作按钮。 */
+.nav-item {
+  position: relative;
+}
+
+.nav-item[data-active='true']::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  width: 3px;
+  height: 15px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background: var(--brand);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--brand) 58%, transparent);
+}
+
+.nav-item[data-active='true'] {
+  color: color-mix(in srgb, var(--brand) 82%, var(--foreground));
+}
+
+.nav-item[data-active='true']:hover {
+  color: color-mix(in srgb, var(--brand) 92%, var(--foreground));
+}
+
+.accent-fill,
+.accent-fill:hover {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--brand) 88%, #ffffff),
+    color-mix(in srgb, var(--brand) 94%, #000000)
+  ) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.16);
+}
+
+.accent-soft {
+  background: color-mix(in srgb, var(--brand) 16%, transparent) !important;
+  color: color-mix(in srgb, var(--brand) 86%, var(--foreground)) !important;
+}
+
+/* Tabs / 滑块的选中胶囊：原文是纯白，这里混入强调色，切换时能立刻看到变化。
+   liquid-glass 的透镜会采样这个元素的背景色，所以染色也会带到光学层。 */
+[data-glass-highlight] {
+  background: color-mix(in srgb, var(--brand) 26%, var(--surface)) !important;
 }
 
 /* 无 WebGL 时的玻璃降级外观：一道顶缘高光 + 轻微渐变，模拟玻璃厚度。

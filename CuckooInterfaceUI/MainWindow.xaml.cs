@@ -24,11 +24,39 @@ namespace CuckooInterfaceUI
     {
         private const string VirtualHost = "app.local";
 
+        private string BaseUrl => $"https://{VirtualHost}/index.html";
+
+        /// <summary>
+        /// 支持 <c>-page &lt;id&gt;</c> 直接打开指定页面（概览 / 插件 / 配置 / 事件 / 日志 / 设置 / 关于）。
+        /// 托盘「打开界面」与排障时都可复用。
+        /// </summary>
+        private static string PageQuery()
+        {
+            var args = Environment.GetCommandLineArgs();
+            for (var i = 0; i < args.Length; i++)
+            {
+                string? value = null;
+                if (args[i].Equals("-page", StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
+                    value = args[i + 1];
+                else if (args[i].StartsWith("-page=", StringComparison.OrdinalIgnoreCase))
+                    value = args[i]["-page=".Length..];
+
+                if (!string.IsNullOrWhiteSpace(value))
+                    return $"?page={Uri.EscapeDataString(value.Trim())}";
+            }
+            return string.Empty;
+        }
+
         private readonly CoreBackend _backend = CoreBackend.Instance;
         private UiBridge _bridge = null!;
         private DispatcherTimer _connectionTimer = null!;
         private readonly SemaphoreSlim _connectionCheckGate = new(1, 1);
-        private bool _isCheckingConnection;
+        private readonly CancellationTokenSource _lifetime = new();
+
+        /// <summary>上一轮读到的退出挂起状态，只在 false → true 的跳变时推送一次弹窗。</summary>
+        private bool _lastQuitPending;
+
+        private SplashWindow? _splash;
 
         public MainWindow()
         {
@@ -39,49 +67,158 @@ namespace CuckooInterfaceUI
 
         private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
-            _bridge = new UiBridge(this, PushConnectionStateAsync);
+            // 先立起启动画面：WebView2 冷启动 1~2 秒里窗口有内容，不是一片黑。
+            ShowSplash();
 
+            // 兜底计时器必须在这里启动：初始化过程本身可能挂住，晚启动就永远不会触发。
+            var splashGuard = new DispatcherTimer { Interval = TimeSpan.FromSeconds(10) };
+            splashGuard.Tick += (_, _) =>
+            {
+                splashGuard.Stop();
+                HideSplash();
+            };
+            splashGuard.Start();
+
+            _bridge = new UiBridge(this, PushConnectionStateAsync);
             _backend.ConnectionStateChanged += Backend_ConnectionStateChanged;
 
-            _connectionTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(4) };
-            _connectionTimer.Tick += async (_, _) => await RefreshConnectionStateAsync();
+            _connectionTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
+            _connectionTimer.Tick += async (_, _) => await TickAsync();
             _connectionTimer.Start();
 
             await InitializeWebViewAsync();
-            await RefreshConnectionStateAsync();
+            splashGuard.Stop();
+            await TickAsync();
+        }
+
+        private void ShowSplash()
+        {
+            if (_splash != null) return;
+            _splash = new SplashWindow { Owner = this };
+            SyncSplashBounds();
+            _splash.Show();
+            LocationChanged += (_, _) => SyncSplashBounds();
+            SizeChanged += (_, _) => SyncSplashBounds();
+        }
+
+        private void SyncSplashBounds()
+        {
+            if (_splash == null) return;
+            _splash.Left = Left;
+            _splash.Top = Top;
+            _splash.Width = ActualWidth;
+            _splash.Height = ActualHeight;
+        }
+
+        private void HideSplash()
+        {
+            var splash = _splash;
+            _splash = null;
+            if (splash == null) return;
+            try
+            {
+                splash.FadeOutAndClose();
+            }
+            catch
+            {
+                // 淡出失败时直接关闭，不影响主界面。
+                splash.Close();
+            }
         }
 
         private void MainWindow_Closed(object? sender, EventArgs e)
         {
+            // 先取消在途的探测，再停止定时器，避免回调落到已释放的窗口上。
             _connectionTimer?.Stop();
             _backend.ConnectionStateChanged -= Backend_ConnectionStateChanged;
-            _connectionCheckGate.Dispose();
+            _lifetime.Cancel();
+            _lifetime.Dispose();
+
+            if (_splash != null)
+            {
+                var splash = _splash;
+                _splash = null;
+                try
+                {
+                    splash.Close();
+                }
+                catch
+                {
+                    // 忽略已关闭的启动画面。
+                }
+            }
         }
 
         private async Task InitializeWebViewAsync()
         {
             try
             {
-                await WebView.EnsureCoreWebView2Async();
+                // 共享 WebView2 环境：插件配置页复用同一个浏览器进程，不必各自冷启动。
+                var environment = await WebViewEnvironment.GetAsync();
+                await WebView.EnsureCoreWebView2Async(environment);
                 var core = WebView.CoreWebView2;
                 core.Settings.AreDefaultContextMenusEnabled = true;
                 core.Settings.IsStatusBarEnabled = false;
                 core.Settings.AreDevToolsEnabled = true;
+                core.Settings.IsSwipeNavigationEnabled = false;
 
                 var dist = Path.Combine(AppContext.BaseDirectory, "WebUI");
                 if (Directory.Exists(dist))
                 {
                     core.SetVirtualHostNameToFolderMapping(VirtualHost, dist, CoreWebView2HostResourceAccessKind.Allow);
                 }
+                else
+                {
+                    throw new DirectoryNotFoundException($"未找到界面资源目录：{dist}");
+                }
 
                 core.WebMessageReceived += async (_, args) => await OnWebMessageAsync(args);
 
-                // 托管环境（带宿主桥）下，去掉 URL 里的演示参数。
-                core.Navigate($"https://{VirtualHost}/index.html");
+                // 与 index.html 的启动屏同色：窗口出现到首帧之间不会闪白。
+                WebView.DefaultBackgroundColor = System.Drawing.Color.FromArgb(255, 7, 8, 10);
+
+                core.NavigationCompleted += (_, args) =>
+                {
+                    // 文档已解析：撤掉启动画面，交给 index.html 的元素动画继续。
+                    HideSplash();
+                    if (args.IsSuccess) return;
+                    System.Windows.MessageBox.Show(
+                        $"界面加载失败：{args.WebErrorStatus}\n\n请检查 WebUI 目录是否完整。",
+                        "CuckooInterface",
+                        System.Windows.MessageBoxButton.OK,
+                        System.Windows.MessageBoxImage.Error);
+                };
+
+                core.Navigate($"{BaseUrl}{PageQuery()}");
             }
             catch (Exception ex)
             {
-                System.Windows.MessageBox.Show($"初始化界面失败：{ex.Message}", "CuckooInterface", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
+                // 启动画面是置顶窗口，会盖住错误对话框：先撤掉它再提示。
+                HideSplash();
+                LogStartupFailure(ex);
+                System.Windows.MessageBox.Show(
+                    $"初始化界面失败：{ex.Message}\n\n请确认 WebUI 目录与 WebView2 运行时已正确安装。",
+                    "CuckooInterface",
+                    System.Windows.MessageBoxButton.OK,
+                    System.Windows.MessageBoxImage.Error);
+                Close();
+            }
+        }
+
+        /// <summary>把启动异常写到 logs\ui-startup.log，便于没有控制台时排查。</summary>
+        private static void LogStartupFailure(Exception ex)
+        {
+            try
+            {
+                var dir = Path.Combine(AppContext.BaseDirectory, "logs");
+                Directory.CreateDirectory(dir);
+                File.AppendAllText(
+                    Path.Combine(dir, "ui-startup.log"),
+                    $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {ex}{Environment.NewLine}{Environment.NewLine}");
+            }
+            catch
+            {
+                // 日志写不进去也不影响后续处理。
             }
         }
 
@@ -106,28 +243,88 @@ namespace CuckooInterfaceUI
             _ = PushConnectionStateAsync();
         }
 
-        private async Task RefreshConnectionStateAsync()
+        /// <summary>
+        /// 每轮心跳：探测连接 + 检查托盘是否挂起了退出请求。
+        /// 两者都走轻量 ping，不会让 Core 串行管道被重型请求占住。
+        /// </summary>
+        private async Task TickAsync()
         {
-            if (_isCheckingConnection || !await _connectionCheckGate.WaitAsync(0))
-                return;
+            var token = _lifetime.Token;
+            if (token.IsCancellationRequested) return;
+            if (!await _connectionCheckGate.WaitAsync(0, CancellationToken.None)) return;
 
             try
             {
-                _isCheckingConnection = true;
-                await _backend.CheckConnectionAsync();
+                await _backend.CheckConnectionAsync(token);
+                await PushConnectionStateAsync();
+
+                // 只在「无挂起 → 有挂起」时弹一次：用户取消后 pending 复位，
+                // 下次托盘点击会重新触发，不会因为一次性标志而再也弹不出来。
+                var pending = await TryReadQuitRequestAsync(token);
+                if (pending && !_lastQuitPending)
+                {
+                    BringToFront();
+                    PushQuitRequest();
+                }
+                _lastQuitPending = pending;
+            }
+            catch (OperationCanceledException)
+            {
+                // 窗口正在关闭。
+            }
+            catch (Exception)
+            {
+                // 心跳失败不弹窗，状态由 PushConnectionStateAsync 反映。
             }
             finally
             {
-                _isCheckingConnection = false;
                 _connectionCheckGate.Release();
             }
-
-            await PushConnectionStateAsync();
         }
 
-        private async Task PushConnectionStateAsync()
+        private async Task<bool> TryReadQuitRequestAsync(CancellationToken token)
+        {
+            if (!_backend.IsDaemonConnected) return false;
+            try
+            {
+                return await _backend.GetQuitStateAsync(token);
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        /// <summary>窗口最小化或在后台时，先恢复到前台，否则用户看不到确认框。</summary>
+        private void BringToFront()
+        {
+            if (WindowState == WindowState.Minimized)
+                WindowState = WindowState.Normal;
+
+            Show();
+            Activate();
+            Topmost = true;
+            Topmost = false;
+            Focus();
+        }
+
+        private void PushQuitRequest()
         {
             if (WebView.CoreWebView2 == null) return;
+            var payload = JsonSerializer.Serialize(new { type = "event", name = "quitRequest", data = new { } });
+            try
+            {
+                WebView.CoreWebView2.PostWebMessageAsJson(payload);
+            }
+            catch
+            {
+                // 忽略尚未就绪的 WebView。
+            }
+        }
+
+        private Task PushConnectionStateAsync()
+        {
+            if (WebView.CoreWebView2 == null) return Task.CompletedTask;
             var payload = JsonSerializer.Serialize(new
             {
                 type = "event",
@@ -142,6 +339,8 @@ namespace CuckooInterfaceUI
             {
                 // 忽略尚未就绪的 WebView。
             }
+
+            return Task.CompletedTask;
         }
 
         // ===== 原生窗口能力（由前端标题栏调用） =====

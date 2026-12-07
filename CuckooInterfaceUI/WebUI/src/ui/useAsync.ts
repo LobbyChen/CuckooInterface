@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
+import { onBackendReady } from '@/bridge'
+
 export interface AsyncState<T> {
   data: T | undefined
   loading: boolean
@@ -24,6 +26,10 @@ export function useAsync<T>(loader: () => Promise<T>, deps: unknown[] = []): Asy
       alive.current = false
     }
   }, [])
+
+  // Core 由离线转为在线时自动重新拉取：界面往往先于 Core 就绪，
+  // 首次请求会失败，没有这一步就只能靠用户手动点“刷新”。
+  useEffect(() => onBackendReady(() => setTick((n) => n + 1)), [])
 
   useEffect(() => {
     let current = true

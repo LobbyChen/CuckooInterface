@@ -170,7 +170,12 @@ function PluginDetail({ plugin }: { plugin: PluginInfo }) {
             <GlassButton size="sm" onClick={config.reload} icon={<Icon name="refresh" size={13} />}>
               刷新
             </GlassButton>
-            <GlassButton size="sm" onClick={openPage} icon={<Icon name="external" size={13} />}>
+            <GlassButton
+              size="sm"
+              onClick={openPage}
+              disabled={!plugin.hasConfigPage}
+              icon={<Icon name="external" size={13} />}
+            >
               打开配置页
             </GlassButton>
           </div>

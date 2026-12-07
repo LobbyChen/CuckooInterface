@@ -158,7 +158,7 @@ function EditorControl({
           {actions}
           <GlassSelect
             className="w-[220px]"
-            label={setting.name}
+            label=""
             options={options}
             value={current}
             onValueChange={(next) => onChange(next ?? current)}
