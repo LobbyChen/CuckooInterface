@@ -4,6 +4,13 @@
   启动画面：独立顶层窗口，覆盖 WebView2 冷启动的那 1~2 秒。
   WebView2 是 HWND 宿主，同层 WPF 元素无法叠在它上面，所以启动观感只能放在
   另一个窗口里；它不激活、不进任务栏，主窗口首帧就绪后淡出关闭。
+
+  动效对齐 https://codepen.io/jiazengp/pen/dyWvxem 的七元素加载条：
+  一条横向的细饰线，暖白高光自左向右扫过，经过的元素逐个点亮，3.5s 一轮。
+
+  参考实现用 drop-shadow 把图片染成单色（暗色底纹 + 高亮副本）。
+  WPF 里等价的做法是把元素图当作 OpacityMask，铺在纯色矩形上：
+  同一套形状既能画成近乎不可见的暗纹，也能画成暖白高光，颜色随图层而变。
 -->
 <Window x:Class="CuckooInterfaceUI.SplashWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -16,116 +23,144 @@
         ShowInTaskbar="False"
         ShowActivated="False"
         Focusable="False"
+        Topmost="True"
         WindowStartupLocation="Manual"
         SnapsToDevicePixels="True">
 
     <Window.Resources>
-        <!-- 每个元素占据整个环形容器，靠自身旋转定位到 51.43° 的整数倍上。 -->
-        <Style x:Key="ElementImage" TargetType="Image">
-            <Setter Property="Width" Value="30" />
-            <Setter Property="Height" Value="30" />
-            <Setter Property="HorizontalAlignment" Value="Center" />
-            <Setter Property="VerticalAlignment" Value="Top" />
-            <Setter Property="Margin" Value="0,6,0,0" />
-            <Setter Property="Stretch" Value="Uniform" />
-            <Setter Property="Opacity" Value="0" />
-            <Setter Property="RenderOptions.BitmapScalingMode" Value="HighQuality" />
-        </Style>
-        <Style x:Key="ElementHolder" TargetType="Grid">
-            <Setter Property="Width" Value="320" />
-            <Setter Property="Height" Value="320" />
-            <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
-        </Style>
+        <!-- 饰线：两端淡出，避免出现生硬的端点。 -->
+        <LinearGradientBrush x:Key="TraceBrush" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#0034353C" Offset="0" />
+            <GradientStop Color="#FF34353C" Offset="0.14" />
+            <GradientStop Color="#FF34353C" Offset="0.86" />
+            <GradientStop Color="#0034353C" Offset="1" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="TraceLitBrush" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#00ECE5D8" Offset="0" />
+            <GradientStop Color="#99ECE5D8" Offset="0.14" />
+            <GradientStop Color="#FFECE5D8" Offset="0.5" />
+            <GradientStop Color="#99ECE5D8" Offset="0.86" />
+            <GradientStop Color="#00ECE5D8" Offset="1" />
+        </LinearGradientBrush>
     </Window.Resources>
 
     <Grid Background="#07080A">
-        <!-- 极淡的同心环，给元素一个落脚的参照 -->
-        <Ellipse Width="300" Height="300" Stroke="#FFFFFF" StrokeThickness="1" Opacity="0.05"
-                 HorizontalAlignment="Center" VerticalAlignment="Center" />
-        <Ellipse Width="196" Height="196" Stroke="#FFFFFF" StrokeThickness="1" Opacity="0.035"
-                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+        <StackPanel x:Name="Stage" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Width="560" Opacity="0">
 
-        <!-- 元素环：整体缓慢旋转 -->
-        <Grid x:Name="Ring" Width="320" Height="320" HorizontalAlignment="Center" VerticalAlignment="Center"
-              RenderTransformOrigin="0.5,0.5">
-            <Grid.RenderTransform>
-                <RotateTransform x:Name="RingRotate" Angle="0" />
-            </Grid.RenderTransform>
+            <!-- 加载条：暗纹层 + 高亮层（按宽度裁剪成扫描进度）。 -->
+            <Grid x:Name="LoadingBar" Height="72" Width="560">
 
-            <!-- 从左到右：火 · 水 · 风 · 雷 · 草 · 冰 · 岩 -->
-            <Grid Style="{StaticResource ElementHolder}">
-                <Grid.RenderTransform>
-                    <RotateTransform Angle="0" />
-                </Grid.RenderTransform>
-                <Image x:Name="El0" Style="{StaticResource ElementImage}" Source="Assets/elements/pyro.png" />
+                <!-- 暗纹层：几乎与背景同色，只留下“刻痕”的观感 -->
+                <Rectangle Height="1" VerticalAlignment="Center" Fill="{StaticResource TraceBrush}" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Rectangle Width="30" Height="30" Fill="#FF34353C" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/pyro.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FF34353C" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/hydro.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FF34353C" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/anemo.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FF34353C" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/electro.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FF34353C" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/dendro.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FF34353C" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/cryo.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FF34353C">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/geo.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                </StackPanel>
+
+                <!-- 高亮层：暖白，被 LitClip 裁到 [0, sweep] -->
+                <Grid x:Name="Lit">
+                    <Grid.Clip>
+                        <RectangleGeometry x:Name="LitClip" Rect="0,0,0,72" />
+                    </Grid.Clip>
+                    <Rectangle Height="1" VerticalAlignment="Center" Fill="{StaticResource TraceLitBrush}">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="#ECE5D8" BlurRadius="12" ShadowDepth="0" Opacity="0.9" />
+                        </Rectangle.Effect>
+                    </Rectangle>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Rectangle Width="30" Height="30" Fill="#FFECE5D8" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/pyro.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FFECE5D8" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/hydro.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FFECE5D8" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/anemo.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FFECE5D8" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/electro.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FFECE5D8" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/dendro.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FFECE5D8" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/cryo.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FFECE5D8">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/geo.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                    </StackPanel>
+                </Grid>
+
+                <!-- 扫描头：跟随高光位置的柔光，给出方向感 -->
+                <Canvas Height="72" Width="560" IsHitTestVisible="False">
+                    <Ellipse x:Name="Scanner" Width="70" Height="38" Opacity="0.5" Canvas.Left="0" Canvas.Top="17">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop Color="#7AECE5D8" Offset="0" />
+                                <GradientStop Color="#00ECE5D8" Offset="1" />
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform x:Name="ScannerShift" X="-70" />
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+                </Canvas>
             </Grid>
 
-            <Grid Style="{StaticResource ElementHolder}">
-                <Grid.RenderTransform>
-                    <RotateTransform Angle="51.4286" />
-                </Grid.RenderTransform>
-                <Image x:Name="El1" Style="{StaticResource ElementImage}" Source="Assets/elements/hydro.png" />
-            </Grid>
-
-            <Grid Style="{StaticResource ElementHolder}">
-                <Grid.RenderTransform>
-                    <RotateTransform Angle="102.857" />
-                </Grid.RenderTransform>
-                <Image x:Name="El2" Style="{StaticResource ElementImage}" Source="Assets/elements/anemo.png" />
-            </Grid>
-
-            <Grid Style="{StaticResource ElementHolder}">
-                <Grid.RenderTransform>
-                    <RotateTransform Angle="154.286" />
-                </Grid.RenderTransform>
-                <Image x:Name="El3" Style="{StaticResource ElementImage}" Source="Assets/elements/electro.png" />
-            </Grid>
-
-            <Grid Style="{StaticResource ElementHolder}">
-                <Grid.RenderTransform>
-                    <RotateTransform Angle="205.714" />
-                </Grid.RenderTransform>
-                <Image x:Name="El4" Style="{StaticResource ElementImage}" Source="Assets/elements/dendro.png" />
-            </Grid>
-
-            <Grid Style="{StaticResource ElementHolder}">
-                <Grid.RenderTransform>
-                    <RotateTransform Angle="257.143" />
-                </Grid.RenderTransform>
-                <Image x:Name="El5" Style="{StaticResource ElementImage}" Source="Assets/elements/cryo.png" />
-            </Grid>
-
-            <Grid Style="{StaticResource ElementHolder}">
-                <Grid.RenderTransform>
-                    <RotateTransform Angle="308.571" />
-                </Grid.RenderTransform>
-                <Image x:Name="El6" Style="{StaticResource ElementImage}" Source="Assets/elements/geo.png" />
-            </Grid>
-        </Grid>
-
-        <!-- 中心：应用标识与进度条 -->
-        <StackPanel x:Name="Core" HorizontalAlignment="Center" VerticalAlignment="Center"
-                    Width="260" Opacity="0">
-            <Image Source="Assets/icon.png" Width="44" Height="44" RenderOptions.BitmapScalingMode="HighQuality">
-                <Image.Effect>
-                    <DropShadowEffect BlurRadius="24" ShadowDepth="0" Opacity="0.6" Color="#000000" />
-                </Image.Effect>
-            </Image>
-
-            <TextBlock Text="CuckooInterface" Margin="0,14,0,0" HorizontalAlignment="Center"
-                       FontSize="13" FontWeight="SemiBold" Foreground="#E3E5E9" />
-
-            <Grid Margin="0,16,0,0" Height="3" Width="140">
-                <Border CornerRadius="2" Background="#1B1D22" />
-                <Border x:Name="ProgressBar" Width="46" CornerRadius="2" HorizontalAlignment="Left" Background="#5C5F68">
-                    <Border.RenderTransform>
-                        <TranslateTransform x:Name="ProgressShift" X="0" />
-                    </Border.RenderTransform>
-                </Border>
-            </Grid>
+            <TextBlock Text="CuckooInterface" Margin="0,10,0,0" HorizontalAlignment="Center"
+                       FontSize="14" FontWeight="SemiBold" Foreground="#ECE5D8" Opacity="0.92" />
+            <TextBlock Text="正在加载界面" Margin="0,6,0,0" HorizontalAlignment="Center"
+                       FontSize="10.5" Foreground="#6B6D75" />
         </StackPanel>
-
-        <TextBlock Text="正在加载界面" HorizontalAlignment="Center" VerticalAlignment="Bottom"
-                   Margin="0,0,0,26" FontSize="10.5" Foreground="#3A3C42" />
     </Grid>
 </Window>
