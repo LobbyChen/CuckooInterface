@@ -56,6 +56,12 @@ namespace CuckooInterfaceUI
         /// <summary>上一轮读到的退出挂起状态，只在 false → true 的跳变时推送一次弹窗。</summary>
         private bool _lastQuitPending;
 
+        /// <summary>首帧导航已重试的次数，只重试一次。</summary>
+        private int _navigationRetries;
+
+        /// <summary>兜底页是否已展示，避免导航持续失败时反复重入。</summary>
+        private bool _loadFailureShown;
+
         private SplashWindow? _splash;
 
         public MainWindow()
@@ -177,19 +183,47 @@ namespace CuckooInterfaceUI
                 // 与 index.html 的启动屏同色：窗口出现到首帧之间不会闪白。
                 WebView.DefaultBackgroundColor = System.Drawing.Color.FromArgb(255, 7, 8, 10);
 
+                var target = $"{BaseUrl}{PageQuery()}";
+                core.NavigationStarting += (_, args) => LogNavigation($"starting {args.Uri}");
                 core.NavigationCompleted += (_, args) =>
                 {
+                    LogNavigation($"completed ok={args.IsSuccess} status={args.WebErrorStatus} url={core.Source}");
+
                     // 文档已解析：撤掉启动画面，交给 index.html 的元素动画继续。
+                    if (args.IsSuccess)
+                    {
+                        _loadFailureShown = false;
+                        HideSplash();
+                        return;
+                    }
+
+                    // 兜底页本身也可能渲染失败（渲染进程整个起不来时连 data: URL 都会 abort），
+                    // 这时不能再走一次兜底，否则会无限重试并把日志刷爆。
+                    if (core.Source?.StartsWith("data:", StringComparison.OrdinalIgnoreCase) == true) return;
+                    if (_loadFailureShown) return;
+                    _loadFailureShown = true;
+
+                    // 首帧失败大多是渲染进程刚启动时的偶发中断（ConnectionAborted），
+                    // 重试一次即可恢复；仍然失败才提示，避免用户看到一闪而过的错误框。
+                    if (_navigationRetries++ == 0 && IsTransientNavigationFailure(args.WebErrorStatus))
+                    {
+                        var retry = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(700) };
+                        retry.Tick += (_, _) =>
+                        {
+                            retry.Stop();
+                            LogNavigation("retrying navigation");
+                            core.Navigate(target);
+                        };
+                        retry.Start();
+                        return;
+                    }
+
                     HideSplash();
-                    if (args.IsSuccess) return;
-                    System.Windows.MessageBox.Show(
-                        $"界面加载失败：{args.WebErrorStatus}\n\n请检查 WebUI 目录是否完整。",
-                        "CuckooInterface",
-                        System.Windows.MessageBoxButton.OK,
-                        System.Windows.MessageBoxImage.Error);
+                    ShowLoadFailurePage(core, args.WebErrorStatus);
                 };
 
-                core.Navigate($"{BaseUrl}{PageQuery()}");
+                LogNavigation($"mapping {VirtualHost} -> {dist}; navigate {target}");
+                core.Navigate(target);
             }
             catch (Exception ex)
             {
@@ -205,9 +239,78 @@ namespace CuckooInterfaceUI
             }
         }
 
-        /// <summary>把启动异常写到 logs\ui-startup.log，便于没有控制台时排查。</summary>
-        private static void LogStartupFailure(Exception ex)
+        /// <summary>
+        /// 首帧导航彻底失败时的兜底页：不用 MessageBox（它会挡住整个空窗），
+        /// 直接在 WebView 里给出原因、日志路径和「重新加载」，用户不必重开应用。
+        /// </summary>
+        private static void ShowLoadFailurePage(CoreWebView2 core, CoreWebView2WebErrorStatus status)
         {
+            var logPath = Path.Combine(AppContext.BaseDirectory, "logs", "ui-nav.log");
+            var html = """
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{height:100%}
+  body{margin:0;display:grid;place-items:center;background:#07080A;color:#E8E6E1;
+       font-family:'Segoe UI','Microsoft YaHei UI',system-ui,sans-serif}
+  .box{max-width:560px;padding:28px}
+  h1{font-size:16px;font-weight:600;margin:0 0 12px}
+  p{font-size:12.5px;line-height:1.8;color:#9A9BA4;margin:0 0 4px}
+  code{color:#ECE5D8;font-size:11.5px;word-break:break-all}
+  button{margin-top:18px;padding:8px 18px;border-radius:8px;border:1px solid #3A3B42;
+         background:#17181C;color:#E8E6E1;font-size:12.5px;cursor:pointer}
+  button:hover{background:#202127}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>界面资源加载失败（__STATUS__）</h1>
+  <p>WebView2 未能加载 <code>https://app.local/index.html</code>，已自动重试一次。</p>
+  <p>常见原因：WebView2 运行时被安全软件拦截或损坏；WebUI 目录不完整；上一次运行残留的浏览器进程仍占用配置目录。</p>
+  <p>诊断日志：<code>__LOG__</code></p>
+  <button onclick="location.href='https://app.local/index.html'">重新加载</button>
+</div>
+</body>
+</html>
+""";
+
+            html = html
+                .Replace("__STATUS__", status.ToString())
+                .Replace("__LOG__", System.Security.SecurityElement.Escape(logPath) ?? logPath);
+
+            core.NavigateToString(html);
+        }
+
+        /// <summary>
+        /// 首帧导航的瞬时失败：渲染进程刚起来时的中断、超时，重试一次即可恢复。
+        /// </summary>
+        private static bool IsTransientNavigationFailure(CoreWebView2WebErrorStatus status) =>
+            status is CoreWebView2WebErrorStatus.ConnectionAborted
+                or CoreWebView2WebErrorStatus.ServerUnreachable
+                or CoreWebView2WebErrorStatus.Timeout
+                or CoreWebView2WebErrorStatus.CannotConnect;
+
+        /// <summary>把导航过程写到 logs\ui-nav.log，便于排查"黑屏/加载失败"这类环境问题。</summary>
+        private static void LogNavigation(string message)
+        {
+            try
+            {
+                var dir = Path.Combine(AppContext.BaseDirectory, "logs");
+                Directory.CreateDirectory(dir);
+                File.AppendAllText(
+                    Path.Combine(dir, "ui-nav.log"),
+                    $"[{DateTime.Now:HH:mm:ss.fff}] {message}{Environment.NewLine}");
+            }
+            catch
+            {
+                // 日志写不进去不影响界面启动。
+            }
+        }
+
+        /// <summary>把启动异常写到 logs\ui-startup.log，便于没有控制台时排查。</summary>
+        private static void LogStartupFailure(Exception ex)        {
             try
             {
                 var dir = Path.Combine(AppContext.BaseDirectory, "logs");
