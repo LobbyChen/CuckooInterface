@@ -1,0 +1,166 @@
+<!-- Copyright (C) 2026 LobbyChen -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!--
+  启动画面：独立顶层窗口，覆盖 WebView2 冷启动的那 1~2 秒。
+  WebView2 是 HWND 宿主，同层 WPF 元素无法叠在它上面，所以启动观感只能放在
+  另一个窗口里；它不激活、不进任务栏，主窗口首帧就绪后淡出关闭。
+
+  动效对齐 https://codepen.io/jiazengp/pen/dyWvxem 的七元素加载条：
+  一条横向的细饰线，暖白高光自左向右扫过，经过的元素逐个点亮，3.5s 一轮。
+
+  参考实现用 drop-shadow 把图片染成单色（暗色底纹 + 高亮副本）。
+  WPF 里等价的做法是把元素图当作 OpacityMask，铺在纯色矩形上：
+  同一套形状既能画成近乎不可见的暗纹，也能画成暖白高光，颜色随图层而变。
+-->
+<Window x:Class="CuckooInterfaceUI.SplashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CuckooInterface"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Focusable="False"
+        Topmost="True"
+        WindowStartupLocation="Manual"
+        SnapsToDevicePixels="True">
+
+    <Window.Resources>
+        <!-- 饰线：两端淡出，避免出现生硬的端点。 -->
+        <LinearGradientBrush x:Key="TraceBrush" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#0034353C" Offset="0" />
+            <GradientStop Color="#FF34353C" Offset="0.14" />
+            <GradientStop Color="#FF34353C" Offset="0.86" />
+            <GradientStop Color="#0034353C" Offset="1" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="TraceLitBrush" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#00ECE5D8" Offset="0" />
+            <GradientStop Color="#99ECE5D8" Offset="0.14" />
+            <GradientStop Color="#FFECE5D8" Offset="0.5" />
+            <GradientStop Color="#99ECE5D8" Offset="0.86" />
+            <GradientStop Color="#00ECE5D8" Offset="1" />
+        </LinearGradientBrush>
+    </Window.Resources>
+
+    <Grid Background="#07080A">
+        <StackPanel x:Name="Stage" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Width="560" Opacity="0">
+
+            <!-- 加载条：暗纹层 + 高亮层（按宽度裁剪成扫描进度）。 -->
+            <Grid x:Name="LoadingBar" Height="72" Width="560">
+
+                <!-- 暗纹层：几乎与背景同色，只留下“刻痕”的观感 -->
+                <Rectangle Height="1" VerticalAlignment="Center" Fill="{StaticResource TraceBrush}" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Rectangle Width="30" Height="30" Fill="#FF34353C" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/pyro.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FF34353C" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/hydro.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FF34353C" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/anemo.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FF34353C" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/electro.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FF34353C" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/dendro.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FF34353C" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/cryo.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FF34353C">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/geo.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                </StackPanel>
+
+                <!-- 高亮层：暖白，被 LitClip 裁到 [0, sweep] -->
+                <Grid x:Name="Lit">
+                    <Grid.Clip>
+                        <RectangleGeometry x:Name="LitClip" Rect="0,0,0,72" />
+                    </Grid.Clip>
+                    <Rectangle Height="1" VerticalAlignment="Center" Fill="{StaticResource TraceLitBrush}">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="#ECE5D8" BlurRadius="12" ShadowDepth="0" Opacity="0.9" />
+                        </Rectangle.Effect>
+                    </Rectangle>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Rectangle Width="30" Height="30" Fill="#FFECE5D8" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/pyro.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FFECE5D8" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/hydro.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FFECE5D8" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/anemo.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FFECE5D8" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/electro.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FFECE5D8" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/dendro.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FFECE5D8" Margin="0,0,40,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/cryo.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <Rectangle Width="30" Height="30" Fill="#FFECE5D8">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Assets/elements/geo.png" Stretch="Uniform" />
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                    </StackPanel>
+                </Grid>
+
+                <!-- 扫描头：跟随高光位置的柔光，给出方向感 -->
+                <Canvas Height="72" Width="560" IsHitTestVisible="False">
+                    <Ellipse x:Name="Scanner" Width="70" Height="38" Opacity="0.5" Canvas.Left="0" Canvas.Top="17">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop Color="#7AECE5D8" Offset="0" />
+                                <GradientStop Color="#00ECE5D8" Offset="1" />
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform x:Name="ScannerShift" X="-70" />
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+                </Canvas>
+            </Grid>
+
+            <TextBlock Text="CuckooInterface" Margin="0,10,0,0" HorizontalAlignment="Center"
+                       FontSize="14" FontWeight="SemiBold" Foreground="#ECE5D8" Opacity="0.92" />
+            <TextBlock Text="正在加载界面" Margin="0,6,0,0" HorizontalAlignment="Center"
+                       FontSize="10.5" Foreground="#6B6D75" />
+        </StackPanel>
+    </Grid>
+</Window>

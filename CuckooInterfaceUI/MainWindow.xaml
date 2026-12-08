@@ -6,73 +6,20 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-             xmlns:pages="clr-namespace:CuckooInterfaceUI.Pages"
+             xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
              mc:Ignorable="d"
              Title="CuckooInterface"
              Width="1180" Height="740"
              MinWidth="960" MinHeight="600"
              WindowStartupLocation="CenterScreen"
              ExtendsContentIntoTitleBar="True"
-             WindowBackdropType="Mica">
+             Background="#07080A"
+             WindowBackdropType="None">
+    <!-- WebView2 是 HWND 宿主，WPF 元素无法叠在它上面（airspace 限制）；
+         而隐藏后重新显示会导致渲染表面失效（整窗全黑）。因此不做显隐切换：
+         启动观感由 index.html 内联的七元素动画承担，WebView2 默认背景设为同色，
+         窗口出现到首帧之间不会闪白。 -->
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-
-        <ui:TitleBar Grid.Row="0" Title="CuckooInterface" />
-
-        <ui:NavigationView x:Name="RootNavigation"
-                           Grid.Row="1"
-                           PaneDisplayMode="Left"
-                           IsBackButtonVisible="Collapsed"
-                           ScrollViewer.VerticalScrollBarVisibility="Auto"
-                           ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-            <ui:NavigationView.MenuItems>
-                <ui:NavigationViewItem Content="概览" Icon="{ui:SymbolIcon Home24}" TargetPageType="pages:HomePage" />
-                <ui:NavigationViewItem Content="插件" Icon="{ui:SymbolIcon Diversity24}" TargetPageType="pages:PluginsPage" />
-                <ui:NavigationViewItem Content="配置" Icon="{ui:SymbolIcon Options24}" TargetPageType="pages:ConfigPage" />
-                <ui:NavigationViewItem Content="事件" Icon="{ui:SymbolIcon Pulse24}" TargetPageType="pages:EventsPage" />
-                <ui:NavigationViewItem Content="日志" Icon="{ui:SymbolIcon DocumentText24}" TargetPageType="pages:LogsPage" />
-            </ui:NavigationView.MenuItems>
-            <ui:NavigationView.FooterMenuItems>
-                <ui:NavigationViewItem Content="设置" Icon="{ui:SymbolIcon Settings24}" TargetPageType="pages:SettingsPage" />
-                <ui:NavigationViewItem Content="关于" Icon="{ui:SymbolIcon Info24}" TargetPageType="pages:AboutPage" />
-            </ui:NavigationView.FooterMenuItems>
-        </ui:NavigationView>
-
-        <ContentPresenter x:Name="RootContentDialogHost"
-                          Grid.Row="1"
-                          Panel.ZIndex="100" />
-
-        <Grid Grid.Row="2" Margin="16,8,16,12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <ui:InfoBar x:Name="GlobalConnectionInfoBar"
-                        Grid.Column="0"
-                        Title="后端未连接"
-                        Message="正在检查 Core 和 Daemon。"
-                        IsOpen="False"
-                        IsClosable="False"
-                        Severity="Error"
-                        VerticalAlignment="Center" />
-            <ui:Button x:Name="ReconnectButton"
-                       Grid.Column="1"
-                       Content="重连"
-                       Appearance="Secondary"
-                       Margin="12,0,0,0"
-                       Click="ReconnectButton_Click"
-                       Visibility="Collapsed" />
-        </Grid>
-
-        <ui:SnackbarPresenter x:Name="SnackbarPresenter"
-                              Grid.RowSpan="3"
-                              HorizontalAlignment="Right"
-                              VerticalAlignment="Bottom"
-                              Margin="0,0,20,56"
-                              Panel.ZIndex="200" />
+        <wv2:WebView2 x:Name="WebView" />
     </Grid>
 </ui:FluentWindow>

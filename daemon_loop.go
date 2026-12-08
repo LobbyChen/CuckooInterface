@@ -57,6 +57,13 @@ func MainDaemonLoop() {
 				return coreCtx.Err()
 			}
 		},
+		func() error {
+			// 界面已确认退出（或托盘二次点击）：停止 Core、结束托盘消息循环。
+			log.Info("Shutting down daemon on quit confirmation")
+			cancelCore()
+			systray.Quit()
+			return nil
+		},
 	)
 
 	pipeName, err := ipc.StartPipe()
@@ -72,8 +79,12 @@ func MainDaemonLoop() {
 		if !uiRunning.CompareAndSwap(false, true) {
 			return
 		}
+		ipc.SetUIRunning(true)
 		go func() {
-			defer uiRunning.Store(false)
+			defer func() {
+				uiRunning.Store(false)
+				ipc.SetUIRunning(false)
+			}()
 			if err := daemon.StartUI(pipeName); err != nil {
 				log.Warnf("UI process exited: %v", err)
 			}
@@ -84,8 +95,21 @@ func MainDaemonLoop() {
 		startUI()
 	}
 
+	// 托盘「退出」：有界面时先挂起，由界面弹出液态玻璃确认框；
+	// 没有界面（或界面已确认过一次）时才真正退出。
+	handleQuit := func() {
+		if ipc.RequestQuit() {
+			log.Info("Quit requested, exiting without confirmation")
+			cancelCore()
+			systray.Quit()
+			return
+		}
+		// 让界面出现在前台，用户才能看到确认框。
+		startUI()
+	}
+
 	systray.Run(func() {
-		SetupAndLaunchTray(coreCtx, cancelCore, startUI)
+		SetupAndLaunchTray(coreCtx, handleQuit, startUI)
 	}, cancelCore)
 
 	cancelCore()

@@ -8,6 +8,8 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationIcon>icon.ico</ApplicationIcon>
+    <!-- 版本号与 Release tag 对齐；CI 需要改写时用 -p:Version=x.y.z 覆盖。 -->
+    <Version>0.0.7</Version>
   </PropertyGroup>
 
   <!-- 移除 WinForms 隐式命名空间，避免与 WPF (System.Windows.* / System.Windows.Media) 冲突 -->
@@ -15,20 +17,21 @@
     <Using Remove="System.Windows.Forms" />
     <Using Remove="System.Drawing" />
   </ItemGroup>
+
   <ItemGroup>
     <Content Include="icon.ico" />
     <Resource Include="..\icon.png" Link="Assets\icon.png" />
+    <Resource Include="Assets\elements\*.png" />
+  </ItemGroup>
+
+  <!-- React 前端构建产物：发布时随 UI 一并输出到 WebUI 目录（扁平结构），由 WebView2 虚拟主机加载。 -->
+  <ItemGroup>
+    <Content Include="WebUI\dist\**\*" CopyToOutputDirectory="PreserveNewest" Link="WebUI\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
     <PackageReference Include="WPF-UI" Version="3.0.5" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Compile Update="Converters\VerticalTextConverter.cs">
-      <Link>VerticalTextConverter.cs</Link>
-    </Compile>
   </ItemGroup>
 
 </Project>

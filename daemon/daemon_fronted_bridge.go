@@ -30,6 +30,9 @@ type DaemonIpc struct {
 	isUiRunning   atomic.Bool
 	isCoreRunning atomic.Bool
 
+	// quitPending 表示托盘已发起退出、正在等待界面的二次确认。
+	quitPending atomic.Bool
+
 	listenerMu sync.Mutex
 	listener   net.Listener
 	pipeName   string
@@ -41,6 +44,7 @@ type DaemonIpc struct {
 	controlMu sync.Mutex
 	startCore CoreControlFunc
 	stopCore  CoreControlFunc
+	onQuit    CoreControlFunc
 
 	funcMap map[string]func(params json.RawMessage) (json.RawMessage, error)
 }
@@ -49,18 +53,24 @@ func NewDaemonIpc() *DaemonIpc {
 	return &DaemonIpc{}
 }
 
-// Init 注入日志与 Core 生命周期控制函数。
-func (ipc *DaemonIpc) Init(log *logger.Logger, startCore, stopCore CoreControlFunc) {
+// Init 注入日志与 Core 生命周期控制函数。onQuit 为空时退化为直接退出。
+func (ipc *DaemonIpc) Init(log *logger.Logger, startCore, stopCore, onQuit CoreControlFunc) {
 	ipc.isUiRunning.Store(false)
 	ipc.isCoreRunning.Store(false)
+	ipc.quitPending.Store(false)
 	ipc.logger = log
 	ipc.startCore = startCore
 	ipc.stopCore = stopCore
+	ipc.onQuit = onQuit
 	ipc.funcMap = map[string]func(params json.RawMessage) (json.RawMessage, error){
 		IPC.MethodDaemonPing:        ipc.handlePing,
 		IPC.MethodDaemonStartCore:   ipc.handleStartCore,
 		IPC.MethodDaemonStopCore:    ipc.handleStopCore,
 		IPC.MethodDaemonRestartCore: ipc.handleRestartCore,
+		IPC.MethodDaemonQuitState:   ipc.handleQuitState,
+		IPC.MethodDaemonQuitConfirm: ipc.handleQuitConfirm,
+		IPC.MethodDaemonQuitCancel:  ipc.handleQuitCancel,
+		IPC.MethodDaemonRequestQuit: ipc.handleRequestQuit,
 	}
 }
 
@@ -227,6 +237,72 @@ func (ipc *DaemonIpc) handleRestartCore(_ json.RawMessage) (json.RawMessage, err
 	}
 	ipc.isCoreRunning.Store(true)
 	ipc.logger.Info("Core restart requested via daemon IPC")
+	return json.Marshal(true)
+}
+
+// RequestQuitFromTray 由托盘菜单调用。
+// 返回 true 表示应立即退出（UI 未运行，或用户已经点过一次）；false 表示已挂起，
+// 等待界面弹出二次确认。
+func (ipc *DaemonIpc) RequestQuitFromTray(uiRunning bool) bool {
+	if ipc.quitPending.Swap(true) {
+		// 已经挂起过：视为用户第二次点击，直接退出，避免界面无响应时无法关闭。
+		ipc.logger.Info("Quit requested again while pending, forcing exit")
+		return true
+	}
+	if !uiRunning {
+		// 没有界面可确认，直接退出。
+		return true
+	}
+	ipc.logger.Info("Quit request from tray pending UI confirmation")
+	return false
+}
+
+// RequestQuit 是统一的退出入口：有界面则挂起等确认，否则说明应立即退出。
+// 界面是否在运行同时参考进程记录与单实例互斥体（后者对手动启动的界面同样有效）。
+func (ipc *DaemonIpc) RequestQuit() bool {
+	return ipc.RequestQuitFromTray(ipc.isUiRunning.Load() || IsUIRunning())
+}
+
+// IsQuitPending 供界面判断是否需要弹确认框。
+func (ipc *DaemonIpc) IsQuitPending() bool {
+	return ipc.quitPending.Load()
+}
+
+func (ipc *DaemonIpc) handleRequestQuit(_ json.RawMessage) (json.RawMessage, error) {
+	exit := ipc.RequestQuit()
+	if exit && ipc.onQuit != nil {
+		go func() {
+			if err := ipc.onQuit(); err != nil {
+				ipc.logger.Errorf("Quit handler failed: %v", err)
+			}
+		}()
+	}
+	// exit=true 时进程即将结束，响应可能来不及送达；调用方只把它当作提示。
+	return json.Marshal(map[string]bool{"exit": exit, "pending": ipc.quitPending.Load()})
+}
+
+func (ipc *DaemonIpc) handleQuitState(_ json.RawMessage) (json.RawMessage, error) {
+	return json.Marshal(map[string]bool{"pending": ipc.quitPending.Load()})
+}
+
+func (ipc *DaemonIpc) handleQuitConfirm(_ json.RawMessage) (json.RawMessage, error) {
+	ipc.quitPending.Store(false)
+	if ipc.onQuit == nil {
+		return nil, fmt.Errorf("quit handler is not configured")
+	}
+	ipc.logger.Info("Quit confirmed by UI")
+	// 异步执行：退出会关闭管道，必须先把响应写回去。
+	go func() {
+		if err := ipc.onQuit(); err != nil {
+			ipc.logger.Errorf("Quit handler failed: %v", err)
+		}
+	}()
+	return json.Marshal(true)
+}
+
+func (ipc *DaemonIpc) handleQuitCancel(_ json.RawMessage) (json.RawMessage, error) {
+	ipc.quitPending.Store(false)
+	ipc.logger.Info("Quit cancelled by UI")
 	return json.Marshal(true)
 }
 

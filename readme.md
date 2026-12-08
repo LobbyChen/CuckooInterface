@@ -45,7 +45,7 @@ CuckooInterface 是一个主要为电教场景打造的，面向 Windows 的插�
 - **配置系统**：支持插件独立配置，并提供类型化 Setting / 动态 UI 描述模型
 - **双 IPC 通道**：Core 与 Daemon 分别通过 Windows Named Pipe 对外提供控制接口
 - **Daemon 守护**：负责 Core 生命周期、保活与系统托盘
-- **WPF UI**：提供概览、插件、事件、日志、配置和设置等管理页面
+- **Web 前端 + WPF 外壳**：React 19 + Tailwind CSS v4 + WebGL 液态玻璃控件，经 WebView2 承载，提供概览、插件、事件、日志、配置和设置等管理页面
 - **可观测性**：日志、事件记录、插件状态、Kernel 状态与运行时信息均可通过 UI 查询
 - **运行时隔离准备**：Kernel 通过 sandbox host 管理 DLL、线程、任务以及崩溃状态
 
@@ -53,7 +53,8 @@ CuckooInterface 是一个主要为电教场景打造的，面向 Windows 的插�
 ## AI含量声明
 
 - 后端，包含GO Core ~10%
-- 前端，主要为WPF-UI 100%
+- 界面层：React 19 + Tailwind CSS v4 + WebGL 液态玻璃控件（基于 Liquid Glass UI 组件）
+- 宿主外壳：.NET WPF + WebView2（窗口框架、命名管道桥、原生对话框）
 
 ---
 ## 🧩 插件分层
@@ -244,19 +245,30 @@ go build -ldflags="-H windowsgui" .
 
 ### 构建 UI
 
-项目 UI 使用：
+界面分为两层：
 
 ```text
-.NET 10
-WPF
-WPF-UI 3.0.5
+宿主外壳：.NET 10 + WPF + WebView2（窗口框架、命名管道桥、原生对话框）
+界面层：React 19 + Tailwind CSS v4 + WebGL 液态玻璃控件（源码位于 CuckooInterfaceUI/WebUI）
 ```
 
-构建：
+界面层构建（需 Node.js 20+）：
+
+```bash
+cd CuckooInterfaceUI/WebUI
+npm install
+npm run build      # 产物输出到 WebUI/dist，随 dotnet 发布一并复制到 WebUI/
+```
+
+`WebUI/dist` 已提交到仓库，`build.cmd` 的一键构建无需本机安装 Node.js 即可完成；仅当修改界面层时才需要重新执行上述 npm 构建。
+
+构建宿主：
 
 ```bash
 dotnet build CuckooInterfaceUI/CuckooInterfaceUI.csproj
 ```
+
+运行时，宿主把 `WebUI/` 映射为 `app.local` 虚拟主机加载，并通过 `postMessage` 桥接到 Go Core / Daemon 的命名管道。
 ---
 
 ## ▶️ 启动方式

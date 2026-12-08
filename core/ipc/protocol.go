@@ -75,7 +75,17 @@ const (
 	MethodDaemonStartCore   = "startCore"
 	MethodDaemonStopCore    = "stopCore"
 	MethodDaemonRestartCore = "restartCore"
+
+	// 托盘「退出」的二次确认：托盘挂起退出请求后由 UI 弹出确认。
+	MethodDaemonQuitState   = "quitState"
+	MethodDaemonQuitConfirm = "quitConfirm"
+	MethodDaemonQuitCancel  = "quitCancel"
+	// 以托盘同样的流程发起退出（供其它入口复用，便于验证）。
+	MethodDaemonRequestQuit = "requestQuit"
 )
+
+// Core IPC 轻量探活：用于 UI 心跳，避免反复拉取完整设置面板。
+const MethodCorePing = "ping"
 
 // 请求参数类型
 

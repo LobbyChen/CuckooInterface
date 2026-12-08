@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07080a" />
+    <title>CuckooInterface</title>
+    <style>#splash{z-index:9999;will-change:opacity;background:#07080a;place-items:center;font-family:Segoe UI,Microsoft YaHei UI,system-ui,sans-serif;transition:opacity .52s cubic-bezier(.4,0,.2,1);display:grid;position:fixed;inset:0;overflow:hidden}#splash.is-gone{opacity:0;pointer-events:none}#splash .splash-veil{background:radial-gradient(38% 38%,#78aaff17,#0000 70%),radial-gradient(60% 60%,#ffffff09,#0000 72%);position:absolute;inset:-10%}#splash .splash-ring{width:300px;height:300px;animation:.7s cubic-bezier(.23,1,.32,1) both splash-ring-in,22s linear infinite splash-ring-spin,.76s cubic-bezier(.4,0,.2,1) 1.5s forwards splash-ring-out;position:absolute;transform:scale(.94)}#splash .splash-ring:before,#splash .splash-ring:after{content:"";border:1px solid #ffffff12;border-radius:999px;position:absolute;inset:26px}#splash .splash-ring:after{border-color:#ffffff0a;inset:78px}#splash .el{width:32px;height:32px;transform:rotate(calc(var(--i) * 51.4286deg)) translateY(-124px) rotate(calc(var(--i) * -51.4286deg));opacity:0;animation:splash-el-in .56s cubic-bezier(.23, 1, .32, 1) calc(.12s + var(--i) * 82ms) both;margin:-16px 0 0 -16px;position:absolute;top:50%;left:50%}#splash .el img{object-fit:contain;width:100%;height:100%;filter:drop-shadow(0 0 8px color-mix(in srgb, var(--c) 60%, transparent));display:block}#splash .splash-core{opacity:0;flex-direction:column;align-items:center;gap:14px;animation:.62s cubic-bezier(.23,1,.32,1) 1.56s both splash-core-in;display:flex;position:absolute;transform:scale(.9)}#splash .splash-logo{border-radius:14px;width:46px;height:46px;box-shadow:0 10px 30px #0000008c}#splash .splash-name{letter-spacing:.16em;text-transform:uppercase;color:#ffffffd1;font-size:13.5px;font-weight:600}#splash .splash-bar{background:#ffffff1a;border-radius:999px;width:132px;height:2px;overflow:hidden}#splash .splash-bar>i{background:linear-gradient(90deg,#0000,#ffffffd9,#0000);border-radius:999px;width:42%;height:100%;animation:1.15s cubic-bezier(.4,0,.6,1) infinite splash-bar;display:block}#splash .splash-hint{letter-spacing:.08em;color:#ffffff38;font-size:10.5px;position:absolute;bottom:26px}@keyframes splash-ring-in{0%{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(.94)}}@keyframes splash-ring-spin{0%{rotate:0deg}to{rotate:360deg}}@keyframes splash-ring-out{to{opacity:0;filter:blur(6px);scale:.72}}@keyframes splash-el-in{0%{opacity:0;scale:.6}62%{opacity:1;scale:1.12}to{opacity:.92;scale:1}}@keyframes splash-core-in{0%{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}@keyframes splash-bar{0%{transform:translate(-140%)}to{transform:translate(340%)}}@media (prefers-reduced-motion:reduce){#splash .splash-ring,#splash .el,#splash .splash-core,#splash .splash-bar>i{opacity:1;animation:none;transform:scale(1)}#splash .el{transform:rotate(calc(var(--i) * 51.4286deg)) translateY(-124px) rotate(calc(var(--i) * -51.4286deg))}}</style>
+    <script type="module" crossorigin src="./assets/index-CWjUi2HK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-PFNDp7yp.css">
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <div id="splash" aria-hidden="true">
+      <div class="splash-veil"></div>
+      <div class="splash-ring">
+        <!-- 官方七元素图标，按从左到右顺序：火 · 水 · 风 · 雷 · 草 · 冰 · 岩 -->
+        <span class="el" style="--i: 0; --c: #ffa468">
+          <img src="./elements/pyro.png" alt="" draggable="false" />
+        </span>
+        <span class="el" style="--i: 1; --c: #0dddfc">
+          <img src="./elements/hydro.png" alt="" draggable="false" />
+        </span>
+        <span class="el" style="--i: 2; --c: #a8fbcf">
+          <img src="./elements/anemo.png" alt="" draggable="false" />
+        </span>
+        <span class="el" style="--i: 3; --c: #dfbfff">
+          <img src="./elements/electro.png" alt="" draggable="false" />
+        </span>
+        <span class="el" style="--i: 4; --c: #b1e739">
+          <img src="./elements/dendro.png" alt="" draggable="false" />
+        </span>
+        <span class="el" style="--i: 5; --c: #cbfffc">
+          <img src="./elements/cryo.png" alt="" draggable="false" />
+        </span>
+        <span class="el" style="--i: 6; --c: #f6d757">
+          <img src="./elements/geo.png" alt="" draggable="false" />
+        </span>
+      </div>
+
+      <div class="splash-core">
+        <img class="splash-logo" src="./icon.png" alt="" draggable="false" />
+        <div class="splash-name">CuckooInterface</div>
+        <div class="splash-bar"><i></i></div>
+      </div>
+
+      <div class="splash-hint">正在加载界面</div>
+    </div>
+
+  </body>
+</html>

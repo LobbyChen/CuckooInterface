@@ -24,8 +24,12 @@ namespace CuckooInterfaceUI.Services
         private const string DefaultDaemonPipeName = "CuckooDaemonInterfaceBridge";
         private const byte PacketMarker = 0x6F;
         private const int MaxPayloadLength = 1024 * 1024;
-        private const int ConnectTimeoutMilliseconds = 1500;
-        private const int ConnectAttempts = 3;
+
+        // 连接重试策略：Core 未启动时，过长的重试会把首屏和心跳一起拖住。
+        // 业务请求 2 次 × 800ms，探活用 1 次 × 500ms 快速失败。
+        private const int ConnectAttempts = 2;
+        private const int ConnectTimeoutMilliseconds = 800;
+        private const int ProbeTimeoutMilliseconds = 500;
 
         private static readonly Lazy<CoreBackend> InstanceHolder = new(() => new CoreBackend());
         private static long _requestId;
@@ -235,8 +239,23 @@ namespace CuckooInterfaceUI.Services
         public Task<bool> RestartCoreAsync(CancellationToken cancellationToken = default) =>
             CallDaemonAsync<bool>("restartCore", null, cancellationToken);
 
+        // ===== 托盘退出的二次确认 =====
+
+        public async Task<bool> GetQuitStateAsync(CancellationToken cancellationToken = default)
+        {
+            var state = await CallDaemonAsync<QuitStateDto>("quitState", null, cancellationToken);
+            return state?.Pending ?? false;
+        }
+
+        public Task<bool> ConfirmQuitAsync(CancellationToken cancellationToken = default) =>
+            CallDaemonAsync<bool>("quitConfirm", null, cancellationToken);
+
+        public Task<bool> CancelQuitAsync(CancellationToken cancellationToken = default) =>
+            CallDaemonAsync<bool>("quitCancel", null, cancellationToken);
+
         /// <summary>
-        /// 轻量级连接探测。Core 使用只读设置接口，Daemon 使用 ping。
+        /// 轻量级连接探测。两端都只用 ping：单次短超时，失败立即返回，
+        /// 不重试，避免心跳把串行管道和 UI 一起拖住。
         /// </summary>
         public async Task CheckConnectionAsync(CancellationToken cancellationToken = default)
         {
@@ -244,7 +263,7 @@ namespace CuckooInterfaceUI.Services
             {
                 try
                 {
-                    await GetSettingsPanelAsync(cancellationToken);
+                    await CallAsync<string>(CorePipeName, "ping", null, cancellationToken, 1, ProbeTimeoutMilliseconds);
                 }
                 catch (BackendConnectionException)
                 {
@@ -256,7 +275,7 @@ namespace CuckooInterfaceUI.Services
             {
                 try
                 {
-                    await PingDaemonAsync(cancellationToken);
+                    await CallAsync<string>(DaemonPipeName, "ping", null, cancellationToken, 1, ProbeTimeoutMilliseconds);
                 }
                 catch (BackendConnectionException)
                 {
@@ -270,12 +289,18 @@ namespace CuckooInterfaceUI.Services
         // ===== IPC 核心 =====
 
         private Task<T> CallCoreAsync<T>(string method, object? parameters, CancellationToken cancellationToken) =>
-            CallAsync<T>(CorePipeName, method, parameters, cancellationToken);
+            CallAsync<T>(CorePipeName, method, parameters, cancellationToken, ConnectAttempts, ConnectTimeoutMilliseconds);
 
         private Task<T> CallDaemonAsync<T>(string method, object? parameters, CancellationToken cancellationToken) =>
-            CallAsync<T>(DaemonPipeName, method, parameters, cancellationToken);
+            CallAsync<T>(DaemonPipeName, method, parameters, cancellationToken, ConnectAttempts, ConnectTimeoutMilliseconds);
 
-        private async Task<T> CallAsync<T>(string pipeName, string method, object? parameters, CancellationToken cancellationToken)
+        private async Task<T> CallAsync<T>(
+            string pipeName,
+            string method,
+            object? parameters,
+            CancellationToken cancellationToken,
+            int attempts,
+            int connectTimeoutMilliseconds)
         {
             var request = new IpcRequest
             {
@@ -289,7 +314,7 @@ namespace CuckooInterfaceUI.Services
 
             Exception? lastConnectError = null;
 
-            for (var attempt = 1; attempt <= ConnectAttempts; attempt++)
+            for (var attempt = 1; attempt <= attempts; attempt++)
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 using var pipe = new NamedPipeClientStream(
@@ -300,14 +325,17 @@ namespace CuckooInterfaceUI.Services
 
                 try
                 {
-                    await pipe.ConnectAsync(ConnectTimeoutMilliseconds, cancellationToken);
+                    await pipe.ConnectAsync(connectTimeoutMilliseconds, cancellationToken);
                 }
-                catch (Exception ex) when (ex is IOException or TimeoutException)
+                catch (Exception ex) when (ex is IOException or TimeoutException or OperationCanceledException)
                 {
+                    if (ex is OperationCanceledException && cancellationToken.IsCancellationRequested)
+                        throw;
+
                     lastConnectError = ex;
-                    if (attempt < ConnectAttempts)
+                    if (attempt < attempts)
                     {
-                        await Task.Delay(150 * attempt, cancellationToken);
+                        await Task.Delay(120 * attempt, cancellationToken);
                         continue;
                     }
 
@@ -529,6 +557,12 @@ namespace CuckooInterfaceUI.Services
 
             [JsonPropertyName("logger")]
             public string Logger { get; set; } = string.Empty;
+        }
+
+        private sealed class QuitStateDto
+        {
+            [JsonPropertyName("pending")]
+            public bool Pending { get; set; }
         }
 
         private sealed class ActionTypeJsonConverter : JsonConverter<ActionType>
