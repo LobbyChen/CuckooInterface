@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 )
@@ -30,6 +31,7 @@ type AppearanceConfig struct {
 // SaveSettings 更新设置后会同步进该结构体并自动写回磁盘，实现长期化。
 func defaultCoreConfig() *CoreConfig {
 	return &CoreConfig{
+		DisabledPlugin:  []string{},
 		AutoStart:       false,
 		SingleInstance:  true,
 		LogLevel:        "info",
@@ -49,8 +51,9 @@ func defaultCoreConfig() *CoreConfig {
 // CoreConfig Core 全局配置结构体，字段与 SettingPanel 中的设置 key 一一对应。
 type CoreConfig struct {
 	// 通用
-	AutoStart      bool `json:"autoStart"`      // 开机静默自启动
-	SingleInstance bool `json:"singleInstance"` // 仅允许运行一个实例
+	DisabledPlugin []string `json:"disabledPlugin"` // 禁用的插件
+	AutoStart      bool     `json:"autoStart"`      // 开机静默自启动
+	SingleInstance bool     `json:"singleInstance"` // 仅允许运行一个实例
 
 	// 日志
 	LogLevel    string  `json:"logLevel"`    // debug / info / warn / error
@@ -128,6 +131,18 @@ func applyCoreConfig(cfg *CoreConfig) {
 	appearanceValues["accentColor"] = cfg.Appearance.AccentColor
 	appearanceValues["fontScale"] = cfg.Appearance.FontScale
 	appearanceMu.Unlock()
+}
+
+// 写入禁用的插件
+func WriteDisabledPlugin(pluginName string) error {
+	coreCfgMu.Lock()
+	if slices.Contains(coreCfg.DisabledPlugin, pluginName) {
+		coreCfgMu.Unlock()
+		return nil
+	}
+	coreCfg.DisabledPlugin = append(coreCfg.DisabledPlugin, pluginName)
+	coreCfgMu.Unlock()
+	return SaveCoreConfig()
 }
 
 // GetCoreConfig 返回当前 Core 全局配置的副本

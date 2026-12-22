@@ -20,6 +20,7 @@ import (
 	"fmt"
 	"os"
 	"os/signal"
+	"slices"
 	"syscall"
 )
 
@@ -213,6 +214,10 @@ func loadPlugins(pfm *plugin_manager.PluginFileManager, km *plugin_manager.Kerne
 	allPlugins := append([]*plugin_manager.SinglePluginFile{}, pfm.GetBasePlugins()...)
 	allPlugins = append(allPlugins, pfm.GetActivePlugins()...)
 	for _, pf := range allPlugins {
+		if slices.Contains(config.GetCoreConfig().DisabledPlugin, pf.Name()) {
+			log.Warnf("Plugin Disabled:%s", pf.Name())
+			continue
+		}
 		// 先确保配置文件存在，插件加载时即可通过 get_plugin_config 读取到默认配置。
 		if err := cfgManager.EnsureConfig(pf.Meta.ID, pf.Meta.DefaultConfig); err != nil {
 			log.Warnf("Failed to register config for plugin [%s]: %v", pf.Name(), err)
