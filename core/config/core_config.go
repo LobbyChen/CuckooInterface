@@ -145,6 +145,18 @@ func WriteDisabledPlugin(pluginName string) error {
 	return SaveCoreConfig()
 }
 
+// 移除禁用的插件
+func RemoveDisabledPlugin(pluginName string) error {
+	coreCfgMu.Lock()
+	if !slices.Contains(coreCfg.DisabledPlugin, pluginName) {
+		coreCfgMu.Unlock()
+		return nil
+	}
+	coreCfg.DisabledPlugin = utils.DeleteSlice1(coreCfg.DisabledPlugin, pluginName)
+	coreCfgMu.Unlock()
+	return SaveCoreConfig()
+}
+
 // GetCoreConfig 返回当前 Core 全局配置的副本
 // 在 LoadCoreConfig 之前调用时返回默认配置。
 func GetCoreConfig() *CoreConfig {

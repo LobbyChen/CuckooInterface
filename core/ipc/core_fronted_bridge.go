@@ -331,6 +331,10 @@ func (ipc *CoreIpcInterface) handleRemovePlugin(params json.RawMessage) (json.Ra
 		return nil, fmt.Errorf("remove plugin file failed: %w", err)
 	}
 	ipc.logger.Infof("插件 [%s] 已卸载", file.Meta.Name)
+	// 从配置中移除
+	if err := config.RemoveDisabledPlugin(file.Name()); err != nil {
+		return nil, fmt.Errorf("remove disabled plugin failed: %w", err)
+	}
 	return json.Marshal(true)
 }
 
