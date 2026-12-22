@@ -299,6 +299,10 @@ func (ipc *CoreIpcInterface) handleTogglePlugin(params json.RawMessage) (json.Ra
 			return nil, fmt.Errorf("load plugin failed: %w", err)
 		}
 	} else {
+		// 写入配置
+		if err := config.WriteDisabledPlugin(file.Name()); err != nil {
+			return nil, fmt.Errorf("write disabled plugin failed: %w", err)
+		}
 		if err := ipc.pm.UnloadPlugin(file); err != nil {
 			return nil, fmt.Errorf("unload plugin failed: %w", err)
 		}
@@ -321,6 +325,7 @@ func (ipc *CoreIpcInterface) handleRemovePlugin(params json.RawMessage) (json.Ra
 	if file.Typo != constant.KERNEL {
 		_ = ipc.pm.UnloadPlugin(file)
 	}
+
 	// 从文件管理器移除
 	if err := ipc.pfm.RemovePlugin(p.ID); err != nil {
 		return nil, fmt.Errorf("remove plugin file failed: %w", err)
@@ -364,6 +369,10 @@ func (ipc *CoreIpcInterface) handleUnloadPlugin(params json.RawMessage) (json.Ra
 	}
 	if file.Typo == constant.KERNEL {
 		return nil, fmt.Errorf("kernel plugin %s is managed by system and cannot be unloaded manually", p.ID)
+	}
+	// 写入配置
+	if err := config.WriteDisabledPlugin(file.Name()); err != nil {
+		return nil, fmt.Errorf("write disabled plugin failed: %w", err)
 	}
 	if err := ipc.pm.UnloadPlugin(file); err != nil {
 		return nil, err
